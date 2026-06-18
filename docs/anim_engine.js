@@ -322,6 +322,8 @@ function _renderBinarySearch(data, frame) {
 // ─── 渲染器 7：DP 1D ─────────────────────────────────────
 function _renderDP1D(data, frame) {
   const { dp, curr, using } = frame;
+  // 支援自訂標籤（如 Coin Change 用「金額0、金額1...」）
+  const labels = data.dpLabels || dp.map((_, i) => `f(${i + 1})`);
 
   const cellCls = {};
   dp.forEach((v, i) => {
@@ -331,22 +333,23 @@ function _renderDP1D(data, frame) {
     else cellCls[i] = 'dp-filled';
   });
 
-  const labels = dp.map((_, i) => `f(${i + 1})`);
-
   const cellsHTML = dp.map((v, i) =>
     `<div class="dp-cell ${cellCls[i]}">${v !== null ? v : '?'}</div>`
   ).join('');
-  const labelsHTML = dp.map((_, i) =>
-    `<div class="dp-label">${labels[i]}</div>`
+  const labelsHTML = labels.map((lbl, i) =>
+    `<div class="dp-label" style="${labels[i].length > 3 ? 'font-size:0.55rem' : ''}">${lbl}</div>`
   ).join('');
 
-  // 箭頭 showing "f(curr) = f(using[0]) + f(using[1])"
+  // 公式：只在 Climbing Stairs（using 有兩個值）時顯示
   let arrowHTML = '';
   if (curr >= 0 && using && using.length === 2) {
     const a = using[0], b = using[1];
+    const lCurr = labels[curr];
+    const lA    = labels[a];
+    const lB    = labels[b];
     arrowHTML = `
       <div class="dp-formula">
-        f(${curr + 1}) = f(${a + 1}) <span class="dp-plus">+</span> f(${b + 1})
+        ${lCurr} = ${lA} <span class="dp-plus">+</span> ${lB}
         = ${dp[a]} + ${dp[b]} = ${dp[curr]}
       </div>`;
   }
