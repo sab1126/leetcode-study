@@ -2,6 +2,7 @@
 const state = {
   week: 1,
   problemId: null,
+  mode: 'problem',   // 'problem' | 'notes'
   done: new Set(JSON.parse(localStorage.getItem('lc_done') || '[]')),
 };
 
@@ -58,7 +59,10 @@ function renderSidebar() {
         <div class="progress-label">${doneCount} / ${total} 題完成 (${pct}%)</div>
       </div>
     </div>
-    <nav class="week-nav">${weekNav}</nav>`;
+    <nav class="week-nav">${weekNav}</nav>
+    <div class="notes-btn ${state.mode === 'notes' ? 'active' : ''}" onclick="selectNotes()">
+      📌 指針邊界速查
+    </div>`;
 }
 
 // ─── Problem List (mobile: inside main; desktop: inside sidebar) ──
@@ -96,6 +100,13 @@ function renderProblemList() {
 // ─── Problem Detail ───────────────────────────────────────
 function renderDetail() {
   const el = document.getElementById('problem-detail');
+
+  // 筆記模式：顯示邊界速查頁
+  if (state.mode === 'notes') {
+    el.innerHTML = renderNotesHTML();
+    return;
+  }
+
   if (!state.problemId) {
     el.innerHTML = `
       <div class="empty-state">
@@ -207,8 +218,18 @@ function renderDetail() {
 }
 
 // ─── Actions ──────────────────────────────────────────────
+function selectNotes() {
+  state.mode = 'notes';
+  state.problemId = null;
+  renderAll();
+  if (isMobile()) {
+    document.getElementById('problem-detail').scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
 function selectWeek(w) {
   state.week = w;
+  state.mode = 'problem';
   state.problemId = null;
   renderAll();
   if (isMobile()) {
@@ -217,6 +238,7 @@ function selectWeek(w) {
 }
 
 function selectProblem(id) {
+  state.mode = 'problem';
   state.problemId = id;
   renderProblemList();
   renderDetail();
