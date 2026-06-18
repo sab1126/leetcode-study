@@ -187,6 +187,12 @@ function renderDetail() {
           </ol>
         </div>
 
+        ${ANIMATIONS[p.id] ? `
+        <div class="section anim-section">
+          <div class="section-label">🎬 動畫演示</div>
+          <div id="anim-stage" class="anim-box"></div>
+        </div>` : ''}
+
         <div class="section">
           <div class="section-label">▶ 執行過程（逐步追蹤）</div>
           <pre class="trace-block">${TRACES[p.id] || '（追蹤內容準備中）'}</pre>
@@ -215,6 +221,9 @@ function renderDetail() {
 
   // Syntax highlight
   document.querySelectorAll('pre code').forEach(el => hljs.highlightElement(el));
+
+  // 初始化動畫
+  if (ANIMATIONS[p.id]) initAnim(p.id);
 }
 
 // ─── Actions ──────────────────────────────────────────────
