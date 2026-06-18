@@ -288,6 +288,22 @@ a:hover { text-decoration: underline; }
 }
 .code-block code { border-radius: 0 !important; }
 
+/* ── Trace Block ─────────────────────────────────────────── */
+.trace-block {
+  padding: 16px 18px;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 0.8rem;
+  line-height: 2;
+  white-space: pre;
+  overflow-x: auto;
+  color: #c9d1d9;
+  background: #010409;
+  border-left: 3px solid #58a6ff;
+}
+
+/* 讓 → 箭頭顯示為亮色，結果更清楚 */
+.trace-block { tab-size: 2; }
+
 .copy-btn {
   background: transparent;
   border: 1px solid var(--border);

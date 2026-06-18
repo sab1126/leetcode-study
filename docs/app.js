@@ -156,6 +156,11 @@ function renderDetail() {
         </div>
 
         <div class="section">
+          <div class="section-label">▶ 執行過程（逐步追蹤）</div>
+          <pre class="trace-block">${TRACES[p.id] || '（追蹤內容準備中）'}</pre>
+        </div>
+
+        <div class="section">
           <div class="section-label code-label">
             <span>💻 Python 程式碼</span>
             <button class="copy-btn" onclick="copyCode('${p.id}')">複製</button>
