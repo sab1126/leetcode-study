@@ -288,6 +288,71 @@ a:hover { text-decoration: underline; }
 }
 .code-block code { border-radius: 0 !important; }
 
+/* ── DS Intro Card ───────────────────────────────────────── */
+.ds-card {
+  background: linear-gradient(135deg, #0d2137 0%, #0d1f0d 100%);
+  border: 1px solid #1f4068;
+  border-left: 4px solid #58a6ff;
+  border-radius: var(--radius);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.ds-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid #1f4068;
+}
+
+.ds-emoji { font-size: 2rem; line-height: 1; flex-shrink: 0; }
+
+.ds-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #58a6ff;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 3px;
+}
+
+.ds-tagline {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ds-visual {
+  padding: 14px 18px;
+  font-family: 'SFMono-Regular', Consolas, Menlo, monospace;
+  font-size: 0.78rem;
+  line-height: 1.8;
+  white-space: pre;
+  overflow-x: auto;
+  color: #a8d8ea;
+  background: rgba(0,0,0,0.3);
+  border-bottom: 1px solid #1f4068;
+}
+
+.ds-points {
+  padding: 12px 18px 12px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-bottom: 1px solid #1f4068;
+}
+.ds-points li { font-size: 0.86rem; color: #c9d1d9; line-height: 1.6; }
+
+.ds-code-label {
+  padding: 10px 18px 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #58a6ff;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
 /* ── Trace Block ─────────────────────────────────────────── */
 .trace-block {
   padding: 16px 18px;

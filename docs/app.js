@@ -111,8 +111,29 @@ function renderDetail() {
   const done = state.done.has(p.id);
   const week = WEEKS.find(w => w.id === p.week);
 
+  // 資料結構介紹卡片（若此題有對應的資料結構）
+  const dsKey = PROBLEM_DS[p.id];
+  const ds = dsKey ? DS_INFO[dsKey] : null;
+  const dsCard = ds ? `
+    <div class="ds-card">
+      <div class="ds-card-header">
+        <span class="ds-emoji">${ds.emoji}</span>
+        <div>
+          <div class="ds-title">先認識這個工具：${ds.name}</div>
+          <div class="ds-tagline">${ds.tagline}</div>
+        </div>
+      </div>
+      <pre class="ds-visual">${ds.visual}</pre>
+      <ul class="ds-points">
+        ${ds.points.map(pt => `<li>${pt}</li>`).join('')}
+      </ul>
+      <div class="ds-code-label">Python 怎麼寫：</div>
+      <pre class="code-block"><code class="language-python">${escapeHtml(ds.python)}</code></pre>
+    </div>` : '';
+
   el.innerHTML = `
     <div class="detail-wrap">
+      ${dsCard}
       <div class="detail-header">
         <div>
           <div class="detail-title">
