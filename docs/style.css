@@ -528,7 +528,6 @@ a:hover { text-decoration: underline; }
 .ac-cell {
   flex: 1;
   min-width: 38px;
-  max-width: 54px;
   height: 46px;
   display: flex;
   align-items: center;
@@ -562,7 +561,6 @@ a:hover { text-decoration: underline; }
 .ac-idx {
   flex: 1;
   min-width: 38px;
-  max-width: 54px;
   text-align: center;
   font-size: 0.7rem;
   color: #484f58;

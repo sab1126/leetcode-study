@@ -135,7 +135,7 @@ function _renderHashmap(data, frame) {
   const hmLabel = isSet ? 'seen（集合）' : 'seen（字典）';
 
   return `
-    <div class="ac-wrap">
+    <div class="ac-wrap" style="${_wrapMaxW(arr.length)}">
       ${_renderArrayRow(arr, cellCls)}
       ${ptrHTML}
     </div>
@@ -164,7 +164,7 @@ function _renderTwoPointer(data, frame) {
   }
 
   return `
-    <div class="ac-wrap">
+    <div class="ac-wrap" style="${_wrapMaxW(arr.length)}">
       ${_renderArrayRow(arr, cellCls)}
       <div class="ac-ptr-row">${ptrs.join('')}</div>
     </div>`;
@@ -185,7 +185,7 @@ function _renderSlidingWindow(data, frame) {
   const winLen = winL >= 0 ? winR - winL + 1 : 0;
 
   return `
-    <div class="ac-wrap">
+    <div class="ac-wrap" style="${_wrapMaxW(arr.length)}">
       ${_renderArrayRow(arr, cellCls)}
       <div class="ac-ptr-row">
         ${winL >= 0 ? `<div class="ac-ptr left" style="left:${_ptrLeft(winL, arr.length)}">↑<br>left</div>` : ''}
@@ -267,7 +267,7 @@ function _renderStack(data, frame) {
     : `<div class="stack-empty">（空）</div>`;
 
   return `
-    <div class="ac-wrap" style="margin-bottom:16px">
+    <div class="ac-wrap" style="${_wrapMaxW(str.length)};margin-bottom:16px">
       <div class="ac-label">輸入字串</div>
       <div class="ac-row">${strCells}</div>
       <div class="ac-idx-row">${strIdx}</div>
@@ -309,7 +309,7 @@ function _renderBinarySearch(data, frame) {
   const inRange = arr.filter((_, i) => i >= left && i <= right).length;
 
   return `
-    <div class="ac-wrap">
+    <div class="ac-wrap" style="${_wrapMaxW(arr.length)}">
       ${_renderArrayRow(arr, cellCls)}
       <div class="ac-ptr-row">${ptrs.join('')}</div>
     </div>
@@ -365,4 +365,10 @@ function _renderDP1D(data, frame) {
 // ─── 工具：計算指針的水平百分比位置 ────────────────────
 function _ptrLeft(idx, len) {
   return `calc(${(idx / len) * 100}% + ${100 / len / 2}%)`;
+}
+
+// ─── 工具：給 .ac-wrap 的 max-width，讓格子剛好填滿
+// 格子寬 54px + 間距 4px，確保 flex:1 不會讓格子縮在左邊
+function _wrapMaxW(n) {
+  return `max-width:${n * 54 + (n - 1) * 4}px`;
 }
