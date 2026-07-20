@@ -3,18 +3,21 @@
 **時程**：8 週（2026/06 - 2026/08）  
 **策略**：Grind 75 + 模式導向學習
 
+分類架構對齊官方 [Grind75_完整清單.md](Grind75_完整清單.md) 的 8 個 Phase（詳見該檔案的可靠性說明），額外加一個「Phase 9：額外加碼」放不屬於 Grind 75 正式 75 題、但補充練習的題目。
+
 ## 資料夾結構
 
-| 資料夾 | 主題 | 週次 |
+| 資料夾 | Phase | 子分類 |
 |--------|------|------|
-| week1_array_hashmap | Array、String、Hash Map | 第 1 週 |
-| week2_two_pointers_sliding_window | Two Pointers、Sliding Window | 第 2 週 |
-| week3_stack_linkedlist | Stack、Queue、Linked List | 第 3 週 |
-| week4_binary_search | Binary Search、排序 | 第 4 週 |
-| week5_tree_dfs_bfs | Tree DFS/BFS、Recursion | 第 5 週 |
-| week6_graph | Graph DFS/BFS、Union-Find | 第 6 週 |
-| week7_dp | Dynamic Programming | 第 7 週 |
-| week8_backtracking_review | Backtracking、模擬面試複習 | 第 8 週 |
+| phase01_arrays | Phase 1 | Arrays |
+| phase02_hash_table_strings | Phase 2 | Hash Table、Strings |
+| phase03_matrix_stack | Phase 3 | Matrix、Stack |
+| phase04_linkedlist_binary_search | Phase 4 | Linked List、Binary Search |
+| phase05_recursion_tree_bst | Phase 5 | Recursion、Binary Tree、Binary Search Tree |
+| phase06_heap_trie_graph | Phase 6 | Heap、Tries、Graphs |
+| phase07_dynamic_programming | Phase 7 | Dynamic Programming |
+| （尚無題目）Phase 8 | Phase 8 | Bit Manipulation |
+| extra_beyond_grind75 | Phase 9 | 額外加碼（House Robber、LIS，非 Grind 75 正式清單） |
 
 ## 每題檔案命名規則
 

@@ -1,12 +1,13 @@
-const WEEKS = [
-  { id: 1, topic: '陣列 & Hash Map',      icon: '🗃️', color: '#58d68d' },
-  { id: 2, topic: '雙指針 & 滑動視窗',    icon: '👆', color: '#5dade2' },
-  { id: 3, topic: 'Stack & 鏈結串列',     icon: '🔗', color: '#af7ac5' },
-  { id: 4, topic: '二元搜尋',             icon: '🔍', color: '#f0b27a' },
-  { id: 5, topic: '樹 DFS / BFS',         icon: '🌳', color: '#52be80' },
-  { id: 6, topic: '圖論',                 icon: '🕸️', color: '#ec7063' },
-  { id: 7, topic: '動態規劃 DP',          icon: '📐', color: '#f7dc6f' },
-  { id: 8, topic: 'Backtracking & 複習',  icon: '🔁', color: '#85c1e9' },
+const PHASES = [
+  { id: 1, topic: 'Arrays',                 icon: '🔢', color: '#58d68d', categories: ['Arrays'] },
+  { id: 2, topic: 'Hash Table & Strings',    icon: '🔤', color: '#5dade2', categories: ['Hash Table', 'Strings'] },
+  { id: 3, topic: 'Matrix & Stack',          icon: '📚', color: '#af7ac5', categories: ['Matrix', 'Stack'] },
+  { id: 4, topic: 'Linked List & Binary Search', icon: '🔗', color: '#f0b27a', categories: ['Linked List', 'Binary Search'] },
+  { id: 5, topic: 'Recursion & Trees',       icon: '🌳', color: '#52be80', categories: ['Recursion', 'Binary Tree', 'Binary Search Tree'] },
+  { id: 6, topic: 'Heap, Tries & Graphs',    icon: '🕸️', color: '#ec7063', categories: ['Heap', 'Tries', 'Graphs'] },
+  { id: 7, topic: 'Dynamic Programming',     icon: '📐', color: '#f7dc6f', categories: ['Dynamic Programming'] },
+  { id: 8, topic: 'Bit Manipulation',        icon: '⚙️', color: '#85c1e9', categories: ['Bit Manipulation'] },
+  { id: 9, topic: '額外加碼（非 Grind75 正式清單）', icon: '⭐', color: '#bbbbbb', categories: ['Extra'] },
 ];
 
 const PROBLEMS = [
@@ -14,7 +15,7 @@ const PROBLEMS = [
   {
     id: '0001', num: 1,
     title: 'Two Sum', titleZh: '兩數之和',
-    difficulty: 'Easy', week: 1, pattern: 'Hash Map',
+    difficulty: 'Easy', phase: 1, category: 'Arrays', pattern: 'Hash Map',
     url: 'https://leetcode.com/problems/two-sum/',
     desc: '給你一個數字陣列 nums 和目標值 target，找出兩個數字相加等於 target 的那兩個 index。',
     example: '輸入：nums = [2, 7, 11, 15]，target = 9\n輸出：[0, 1]\n解釋：2 + 7 = 9 ✓',
@@ -37,7 +38,7 @@ const PROBLEMS = [
   {
     id: '0217', num: 217,
     title: 'Contains Duplicate', titleZh: '是否有重複數字',
-    difficulty: 'Easy', week: 1, pattern: 'Hash Set',
+    difficulty: 'Easy', phase: 1, category: 'Arrays', pattern: 'Hash Set',
     url: 'https://leetcode.com/problems/contains-duplicate/',
     desc: '給你一個整數陣列，判斷是否有任何數字出現超過一次。有重複回傳 True，否則 False。',
     example: '輸入：[1, 2, 3, 1] → True（1 重複了）\n輸入：[1, 2, 3, 4] → False',
@@ -60,7 +61,7 @@ const PROBLEMS = [
   {
     id: '0242', num: 242,
     title: 'Valid Anagram', titleZh: '有效的字母異位詞',
-    difficulty: 'Easy', week: 1, pattern: 'Hash Map 計數',
+    difficulty: 'Easy', phase: 2, category: 'Strings', pattern: 'Hash Map 計數',
     url: 'https://leetcode.com/problems/valid-anagram/',
     desc: '給兩個字串 s 和 t，判斷 t 是否是 s 的字母異位詞（用一樣的字母，只是順序不同）。',
     example: '輸入：s = "anagram"，t = "nagaram" → True\n輸入：s = "rat"，t = "car" → False',
@@ -82,7 +83,7 @@ def isAnagram(s, t):
   {
     id: '0121', num: 121,
     title: 'Best Time to Buy and Sell Stock', titleZh: '買賣股票最佳時機',
-    difficulty: 'Easy', week: 1, pattern: '一次遍歷 + 追蹤最小值',
+    difficulty: 'Easy', phase: 1, category: 'Arrays', pattern: '一次遍歷 + 追蹤最小值',
     url: 'https://leetcode.com/problems/best-time-to-buy-and-sell-stock/',
     desc: '給你每天的股票價格陣列，只能買賣各一次，求最大利潤。必須先買再賣；無法獲利回傳 0。',
     example: '輸入：[7, 1, 5, 3, 6, 4] → 5\n解釋：第2天買(1)，第5天賣(6)，利潤 = 6-1 = 5',
@@ -105,7 +106,7 @@ def isAnagram(s, t):
   {
     id: '0125', num: 125,
     title: 'Valid Palindrome', titleZh: '驗證回文串',
-    difficulty: 'Easy', week: 1, pattern: 'Two Pointers',
+    difficulty: 'Easy', phase: 2, category: 'Strings', pattern: 'Two Pointers',
     url: 'https://leetcode.com/problems/valid-palindrome/',
     desc: '只考慮字母和數字、忽略大小寫，判斷字串是否為回文（從前讀和從後讀相同）。',
     example: '輸入："A man, a plan, a canal: Panama" → True\n輸入："race a car" → False',
@@ -135,7 +136,7 @@ def isAnagram(s, t):
   {
     id: '0011', num: 11,
     title: 'Container With Most Water', titleZh: '裝最多水的容器',
-    difficulty: 'Medium', week: 2, pattern: 'Two Pointers（兩端夾）',
+    difficulty: 'Medium', phase: 1, category: 'Arrays', pattern: 'Two Pointers（兩端夾）',
     url: 'https://leetcode.com/problems/container-with-most-water/',
     desc: '給一排柱子的高度，選兩根柱子作為容器邊壁，求最大蓄水量。水量 = 兩柱間距 × 較矮柱高。',
     example: '輸入：[1,8,6,2,5,4,8,3,7] → 49\n解釋：選 height[1]=8 和 height[8]=7，面積 = 7×7 = 49',
@@ -163,7 +164,7 @@ def isAnagram(s, t):
   {
     id: '0015', num: 15,
     title: '3Sum', titleZh: '三數之和',
-    difficulty: 'Medium', week: 2, pattern: 'Sort + Two Pointers',
+    difficulty: 'Medium', phase: 1, category: 'Arrays', pattern: 'Sort + Two Pointers',
     url: 'https://leetcode.com/problems/3sum/',
     desc: '找出所有三個數相加等於 0 的不重複組合。',
     example: '輸入：[-1,0,1,2,-1,-4] → [[-1,-1,2],[-1,0,1]]',
@@ -197,7 +198,7 @@ def isAnagram(s, t):
   {
     id: '0003', num: 3,
     title: 'Longest Substring Without Repeating Characters', titleZh: '最長不重複字元子字串',
-    difficulty: 'Medium', week: 2, pattern: 'Sliding Window',
+    difficulty: 'Medium', phase: 2, category: 'Strings', pattern: 'Sliding Window',
     url: 'https://leetcode.com/problems/longest-substring-without-repeating-characters/',
     desc: '找出一個字串中，不含重複字元的最長子字串的長度。',
     example: '輸入："abcabcbb" → 3（"abc"）\n輸入："bbbbb" → 1\n輸入："pwwkew" → 3（"wke"）',
@@ -225,7 +226,7 @@ def isAnagram(s, t):
   {
     id: '0020', num: 20,
     title: 'Valid Parentheses', titleZh: '有效的括號',
-    difficulty: 'Easy', week: 3, pattern: 'Stack',
+    difficulty: 'Easy', phase: 3, category: 'Stack', pattern: 'Stack',
     url: 'https://leetcode.com/problems/valid-parentheses/',
     desc: '給一個只含 ()[]{}  的字串，判斷括號是否全部有效配對且順序正確。',
     example: '"()[]{}" → True\n"([)]" → False（交叉不對）\n"{[]}" → True（正確嵌套）',
@@ -252,7 +253,7 @@ def isAnagram(s, t):
   {
     id: '0021', num: 21,
     title: 'Merge Two Sorted Lists', titleZh: '合併兩個有序鏈結串列',
-    difficulty: 'Easy', week: 3, pattern: 'Linked List Merge',
+    difficulty: 'Easy', phase: 4, category: 'Linked List', pattern: 'Linked List Merge',
     url: 'https://leetcode.com/problems/merge-two-sorted-lists/',
     desc: '給兩個已排好序的鏈結串列，合併成一個排好序的鏈結串列。',
     example: 'list1 = 1→2→4，list2 = 1→3→4\n輸出：1→1→2→3→4→4',
@@ -282,7 +283,7 @@ def isAnagram(s, t):
   {
     id: '0206', num: 206,
     title: 'Reverse Linked List', titleZh: '反轉鏈結串列',
-    difficulty: 'Easy', week: 3, pattern: 'Linked List 指針操作',
+    difficulty: 'Easy', phase: 4, category: 'Linked List', pattern: 'Linked List 指針操作',
     url: 'https://leetcode.com/problems/reverse-linked-list/',
     desc: '給你一個鏈結串列，把它的方向完全反轉。1→2→3→4→5 變成 5→4→3→2→1。',
     example: '輸入：1→2→3→4→5\n輸出：5→4→3→2→1',
@@ -308,7 +309,7 @@ def isAnagram(s, t):
   {
     id: '0141', num: 141,
     title: 'Linked List Cycle', titleZh: '鏈結串列是否有環',
-    difficulty: 'Easy', week: 3, pattern: 'Fast & Slow Pointers（龜兔賽跑）',
+    difficulty: 'Easy', phase: 4, category: 'Linked List', pattern: 'Fast & Slow Pointers（龜兔賽跑）',
     url: 'https://leetcode.com/problems/linked-list-cycle/',
     desc: '判斷鏈結串列是否有環（某個節點的 next 指回了前面的節點，形成無限循環）。',
     example: '3→2→0→-4→(回到2) → True（有環）\n1→2→None → False',
@@ -334,7 +335,7 @@ def isAnagram(s, t):
   {
     id: '0704', num: 704,
     title: 'Binary Search', titleZh: '二元搜尋',
-    difficulty: 'Easy', week: 4, pattern: 'Binary Search',
+    difficulty: 'Easy', phase: 4, category: 'Binary Search', pattern: 'Binary Search',
     url: 'https://leetcode.com/problems/binary-search/',
     desc: '在一個已排好序的整數陣列中找目標值，回傳 index；找不到回傳 -1。必須用 O(log n)。',
     example: '輸入：nums = [-1,0,3,5,9,12]，target = 9 → 4\n輸入：target = 2 → -1',
@@ -362,7 +363,7 @@ def isAnagram(s, t):
   {
     id: '0033', num: 33,
     title: 'Search in Rotated Sorted Array', titleZh: '旋轉排序陣列中搜尋',
-    difficulty: 'Medium', week: 4, pattern: 'Modified Binary Search',
+    difficulty: 'Medium', phase: 4, category: 'Binary Search', pattern: 'Modified Binary Search',
     url: 'https://leetcode.com/problems/search-in-rotated-sorted-array/',
     desc: '一個排好序的陣列被旋轉過（如 [0,1,2,4,5,6,7] 變成 [4,5,6,7,0,1,2]），在其中找 target，回傳 index 或 -1。',
     example: '輸入：[4,5,6,7,0,1,2]，target = 0 → 4\n輸入：target = 3 → -1',
@@ -398,7 +399,7 @@ def isAnagram(s, t):
   {
     id: '0226', num: 226,
     title: 'Invert Binary Tree', titleZh: '翻轉二元樹',
-    difficulty: 'Easy', week: 5, pattern: 'DFS 遞迴',
+    difficulty: 'Easy', phase: 5, category: 'Binary Tree', pattern: 'DFS 遞迴',
     url: 'https://leetcode.com/problems/invert-binary-tree/',
     desc: '翻轉一棵二元樹（左右鏡像反轉），讓每個節點的左右子樹互換。',
     example: '輸入：[4,2,7,1,3,6,9]\n輸出：[4,7,2,9,6,3,1]（左右鏡像）',
@@ -423,7 +424,7 @@ def isAnagram(s, t):
   {
     id: '0104', num: 104,
     title: 'Maximum Depth of Binary Tree', titleZh: '二元樹的最大深度',
-    difficulty: 'Easy', week: 5, pattern: 'DFS 遞迴',
+    difficulty: 'Easy', phase: 5, category: 'Binary Tree', pattern: 'DFS 遞迴',
     url: 'https://leetcode.com/problems/maximum-depth-of-binary-tree/',
     desc: '求二元樹從根到最遠葉節點的層數（最大深度）。',
     example: '輸入：[3,9,20,null,null,15,7]\n輸出：3（路徑 3→20→15 或 3→20→7）',
@@ -443,7 +444,7 @@ def isAnagram(s, t):
   {
     id: '0102', num: 102,
     title: 'Binary Tree Level Order Traversal', titleZh: '二元樹層次遍歷',
-    difficulty: 'Medium', week: 5, pattern: 'BFS + Queue',
+    difficulty: 'Medium', phase: 5, category: 'Binary Tree', pattern: 'BFS + Queue',
     url: 'https://leetcode.com/problems/binary-tree-level-order-traversal/',
     desc: '由上到下、由左到右逐層回傳二元樹每層的所有節點值。',
     example: '輸入：[3,9,20,null,null,15,7]\n輸出：[[3],[9,20],[15,7]]',
@@ -473,7 +474,7 @@ def levelOrder(root):
   {
     id: '0235', num: 235,
     title: 'Lowest Common Ancestor of a BST', titleZh: 'BST 的最近公共祖先',
-    difficulty: 'Medium', week: 5, pattern: 'BST 特性利用',
+    difficulty: 'Medium', phase: 5, category: 'Binary Search Tree', pattern: 'BST 特性利用',
     url: 'https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/',
     desc: '在 BST 中找兩個節點 p、q 的最近公共祖先（LCA）——距離兩者最近的共同「上層節點」。',
     example: 'BST root=6，p=2，q=8 → LCA = 6\np=2，q=4 → LCA = 2（2 本身就是 4 的祖先）',
@@ -500,7 +501,7 @@ def levelOrder(root):
   {
     id: '0200', num: 200,
     title: 'Number of Islands', titleZh: '島嶼數量',
-    difficulty: 'Medium', week: 6, pattern: 'DFS on Grid',
+    difficulty: 'Medium', phase: 6, category: 'Graphs', pattern: 'DFS on Grid',
     url: 'https://leetcode.com/problems/number-of-islands/',
     desc: "給一個 2D 地圖，'1'=陸地，'0'=水。相連（上下左右）的陸地算一個島嶼，求島嶼總數。",
     example: "輸入：grid = [[1,1,0],[1,0,0],[0,0,1]]\n輸出：2（左上角一個島嶼，右下角一個）",
@@ -531,7 +532,7 @@ def levelOrder(root):
   {
     id: '0207', num: 207,
     title: 'Course Schedule', titleZh: '課程安排（有向圖判環）',
-    difficulty: 'Medium', week: 6, pattern: 'Graph Cycle Detection（DFS）',
+    difficulty: 'Medium', phase: 6, category: 'Graphs', pattern: 'Graph Cycle Detection（DFS）',
     url: 'https://leetcode.com/problems/course-schedule/',
     desc: '修某課前必須先修另一門課。問是否能修完所有課（本質：有向圖中是否有環）。',
     example: 'numCourses=2, [[1,0]] → True（先修0再修1）\n[[1,0],[0,1]] → False（死鎖！互相依賴）',
@@ -564,7 +565,7 @@ def levelOrder(root):
   {
     id: '0070', num: 70,
     title: 'Climbing Stairs', titleZh: '爬樓梯',
-    difficulty: 'Easy', week: 7, pattern: 'DP（費波那契）',
+    difficulty: 'Easy', phase: 7, category: 'Dynamic Programming', pattern: 'DP（費波那契）',
     url: 'https://leetcode.com/problems/climbing-stairs/',
     desc: '爬 n 階樓梯，每次可以走 1 步或 2 步，求有幾種不同的走法。',
     example: 'n=2 → 2種（1+1 或 2）\nn=3 → 3種（1+1+1、1+2、2+1）',
@@ -587,7 +588,7 @@ def levelOrder(root):
   {
     id: '0322', num: 322,
     title: 'Coin Change', titleZh: '零錢兌換',
-    difficulty: 'Medium', week: 7, pattern: 'DP（Bottom-Up）',
+    difficulty: 'Medium', phase: 7, category: 'Dynamic Programming', pattern: 'DP（Bottom-Up）',
     url: 'https://leetcode.com/problems/coin-change/',
     desc: '給一組硬幣面額和目標金額，求湊出目標金額所需的最少硬幣數（每種可用無限次）；無法湊出回傳 -1。',
     example: 'coins=[1,5,10,25], amount=36 → 3（25+10+1）\ncoins=[2], amount=3 → -1',
@@ -611,7 +612,7 @@ def levelOrder(root):
   {
     id: '0198', num: 198,
     title: 'House Robber', titleZh: '打家劫舍',
-    difficulty: 'Medium', week: 7, pattern: 'DP（線性，每步做選擇）',
+    difficulty: 'Medium', phase: 9, category: 'Extra', pattern: 'DP（線性，每步做選擇）',
     url: 'https://leetcode.com/problems/house-robber/',
     desc: '一排房子各有一定金額，不能搶相鄰的兩間。求能搶到的最大金額。',
     example: 'nums=[1,2,3,1] → 4（搶第1和第3間：1+3）\nnums=[2,7,9,3,1] → 12（搶2+9+1）',
@@ -634,7 +635,7 @@ def levelOrder(root):
   {
     id: '0300', num: 300,
     title: 'Longest Increasing Subsequence', titleZh: '最長遞增子序列（LIS）',
-    difficulty: 'Medium', week: 7, pattern: 'DP（O(n²)）',
+    difficulty: 'Medium', phase: 9, category: 'Extra', pattern: 'DP（O(n²)）',
     url: 'https://leetcode.com/problems/longest-increasing-subsequence/',
     desc: '找出整數陣列中「嚴格遞增的子序列」的最長長度（子序列不需連續，但順序要保留）。',
     example: '[10,9,2,5,3,7,101,18] → 4（例如 [2,3,7,101]）',
@@ -659,7 +660,7 @@ def levelOrder(root):
   {
     id: '0039', num: 39,
     title: 'Combination Sum', titleZh: '組合總和',
-    difficulty: 'Medium', week: 8, pattern: 'Backtracking（回溯）',
+    difficulty: 'Medium', phase: 1, category: 'Arrays', pattern: 'Backtracking（回溯）',
     url: 'https://leetcode.com/problems/combination-sum/',
     desc: '給一組候選數字和目標 target，找所有總和等於 target 的組合（每個數字可重複使用，組合不重複）。',
     example: 'candidates=[2,3,6,7], target=7 → [[2,2,3],[7]]',
@@ -689,7 +690,7 @@ def levelOrder(root):
   {
     id: '0046', num: 46,
     title: 'Permutations', titleZh: '全排列',
-    difficulty: 'Medium', week: 8, pattern: 'Backtracking（回溯）',
+    difficulty: 'Medium', phase: 5, category: 'Recursion', pattern: 'Backtracking（回溯）',
     url: 'https://leetcode.com/problems/permutations/',
     desc: '給一個無重複數字的陣列，回傳所有可能的全排列（每種順序都是一個排列）。',
     example: '[1,2,3] → [[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]]（共 3!=6 種）',

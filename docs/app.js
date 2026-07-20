@@ -1,14 +1,18 @@
 // ─── State ────────────────────────────────────────────────
 const state = {
-  week: 1,
+  phase: 1,
+  category: PHASES[0].categories[0],
   problemId: null,
   mode: 'problem',   // 'problem' | 'notes'
   done: new Set(JSON.parse(localStorage.getItem('lc_done') || '[]')),
 };
 
 // ─── Helpers ──────────────────────────────────────────────
-function byWeek(w) {
-  return PROBLEMS.filter(p => p.week === w);
+function byCategory(phaseId, category) {
+  return PROBLEMS.filter(p => p.phase === phaseId && p.category === category);
+}
+function byPhase(phaseId) {
+  return PROBLEMS.filter(p => p.phase === phaseId);
 }
 function diffColor(d) {
   return d === 'Easy' ? '#3fb950' : d === 'Medium' ? '#d29922' : '#f85149';
@@ -37,17 +41,28 @@ function renderSidebar() {
   const doneCount = PROBLEMS.filter(p => state.done.has(p.id)).length;
   const pct = Math.round((doneCount / total) * 100);
 
-  const weekNav = WEEKS.map(w => {
-    const problems = byWeek(w.id);
-    const wDone = problems.filter(p => state.done.has(p.id)).length;
-    const active = w.id === state.week ? 'active' : '';
+  const phaseNav = PHASES.map(ph => {
+    const phaseProblems = byPhase(ph.id);
+    const phaseDone = phaseProblems.filter(p => state.done.has(p.id)).length;
+
+    const categoryItems = ph.categories.map(cat => {
+      const problems = byCategory(ph.id, cat);
+      const catDone = problems.filter(p => state.done.has(p.id)).length;
+      const active = (ph.id === state.phase && cat === state.category) ? 'active' : '';
+      return `
+        <div class="category-item ${active}" onclick="selectCategory(${ph.id}, '${cat}')">
+          <span class="category-name">${cat}</span>
+          <span class="week-count">${catDone}/${problems.length}</span>
+        </div>`;
+    }).join('');
+
     return `
-      <div class="week-item ${active}" onclick="selectWeek(${w.id})">
-        <div class="week-header">
-          <span>${w.icon} Week ${w.id}</span>
-          <span class="week-count">${wDone}/${problems.length}</span>
+      <div class="phase-group">
+        <div class="week-header phase-header">
+          <span>${ph.icon} Phase ${ph.id} · ${ph.topic}</span>
+          <span class="week-count">${phaseDone}/${phaseProblems.length}</span>
         </div>
-        <div class="week-topic" style="color:${w.color}">${w.topic}</div>
+        <div class="category-list" style="border-color:${ph.color}">${categoryItems}</div>
       </div>`;
   }).join('');
 
@@ -59,7 +74,7 @@ function renderSidebar() {
         <div class="progress-label">${doneCount} / ${total} 題完成 (${pct}%)</div>
       </div>
     </div>
-    <nav class="week-nav">${weekNav}</nav>
+    <nav class="week-nav">${phaseNav}</nav>
     <div class="notes-btn ${state.mode === 'notes' ? 'active' : ''}" onclick="selectNotes()">
       📌 指針邊界速查
     </div>`;
@@ -67,8 +82,8 @@ function renderSidebar() {
 
 // ─── Problem List (mobile: inside main; desktop: inside sidebar) ──
 function renderProblemList() {
-  const problems = byWeek(state.week);
-  const week = WEEKS.find(w => w.id === state.week);
+  const problems = byCategory(state.phase, state.category);
+  const phase = PHASES.find(ph => ph.id === state.phase);
 
   const cards = problems.map(p => {
     const done = state.done.has(p.id);
@@ -90,9 +105,9 @@ function renderProblemList() {
   }).join('');
 
   document.getElementById('problem-list').innerHTML = `
-    <div class="list-header" style="border-color:${week.color}">
-      <span style="color:${week.color}">${week.icon} Week ${state.week}</span>
-      <span class="list-topic">${week.topic}</span>
+    <div class="list-header" style="border-color:${phase.color}">
+      <span style="color:${phase.color}">${phase.icon} Phase ${state.phase} · ${state.category}</span>
+      <span class="list-topic">${phase.topic}</span>
     </div>
     ${cards}`;
 }
@@ -120,7 +135,7 @@ function renderDetail() {
   const p = PROBLEMS.find(x => x.id === state.problemId);
   if (!p) return;
   const done = state.done.has(p.id);
-  const week = WEEKS.find(w => w.id === p.week);
+  const phase = PHASES.find(ph => ph.id === p.phase);
 
   // 資料結構介紹卡片（若此題有對應的資料結構）
   const dsKey = PROBLEM_DS[p.id];
@@ -155,7 +170,7 @@ function renderDetail() {
           <div class="detail-meta">
             ${diffBadge(p.difficulty)}
             <span class="pattern-tag">${p.pattern}</span>
-            <span class="week-tag" style="color:${week.color}">${week.icon} Week ${p.week}</span>
+            <span class="week-tag" style="color:${phase.color}">${phase.icon} Phase ${p.phase} · ${p.category}</span>
             <a href="${p.url}" target="_blank" class="lc-link">LeetCode ↗</a>
           </div>
         </div>
@@ -236,8 +251,9 @@ function selectNotes() {
   }
 }
 
-function selectWeek(w) {
-  state.week = w;
+function selectCategory(phaseId, category) {
+  state.phase = phaseId;
+  state.category = category;
   state.mode = 'problem';
   state.problemId = null;
   renderAll();
@@ -280,7 +296,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderAll();
   // Auto-select first problem on desktop
   if (!isMobile() && !state.problemId) {
-    const first = byWeek(state.week)[0];
+    const first = byCategory(state.phase, state.category)[0];
     if (first) selectProblem(first.id);
   }
 });
