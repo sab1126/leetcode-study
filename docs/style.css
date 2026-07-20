@@ -403,6 +403,25 @@ a:hover { text-decoration: underline; }
 .notes-title { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; margin-bottom: 6px; }
 .notes-subtitle { font-size: 0.88rem; color: var(--text2); margin-bottom: 24px; }
 
+/* ── Version Log Table ───────────────────────────────────── */
+.vlog-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.vlog-table th {
+  text-align: left;
+  padding: 8px 10px;
+  background: var(--surface2);
+  color: var(--text2);
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+}
+.vlog-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.vlog-table tr:last-child td { border-bottom: none; }
+.vlog-zh { display: block; font-size: 0.75rem; color: var(--text2); margin-top: 2px; }
+.vlog-note { font-size: 0.75rem; color: #d29922; white-space: nowrap; }
+
 .note-card {
   background: var(--surface);
   border-radius: var(--radius);

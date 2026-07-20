@@ -137,6 +137,9 @@ function renderSidebar() {
     <nav class="week-nav">${phaseNav}</nav>
     <div class="notes-btn ${state.mode === 'notes' ? 'active' : ''}" onclick="selectNotes()">
       📌 指針邊界速查
+    </div>
+    <div class="notes-btn ${state.mode === 'version-log' ? 'active' : ''}" onclick="selectVersionLog()">
+      🗂️ 版本紀錄 v1
     </div>`;
 }
 
@@ -179,6 +182,12 @@ function renderDetail() {
   // 筆記模式：顯示邊界速查頁
   if (state.mode === 'notes') {
     el.innerHTML = renderNotesHTML();
+    return;
+  }
+
+  // 版本紀錄模式：顯示 v1 題目清單快照
+  if (state.mode === 'version-log') {
+    el.innerHTML = renderVersionLogHTML();
     return;
   }
 
@@ -304,6 +313,15 @@ function renderDetail() {
 // ─── Actions ──────────────────────────────────────────────
 function selectNotes() {
   state.mode = 'notes';
+  state.problemId = null;
+  renderAll();
+  if (isMobile()) {
+    document.getElementById('problem-detail').scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+function selectVersionLog() {
+  state.mode = 'version-log';
   state.problemId = null;
   renderAll();
   if (isMobile()) {
