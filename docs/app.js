@@ -26,13 +26,70 @@ function isMobile() {
 
 // ─── Progress ─────────────────────────────────────────────
 function toggleDone(id) {
-  if (state.done.has(id)) {
+  const wasDone = state.done.has(id);
+  if (wasDone) {
     state.done.delete(id);
   } else {
     state.done.add(id);
   }
   localStorage.setItem('lc_done', JSON.stringify([...state.done]));
+  if (!wasDone) recordPracticeToday();
   renderAll();
+  if (!wasDone) triggerPulse(id);
+}
+
+function triggerPulse(id) {
+  document.querySelectorAll(`[data-done-pulse="${id}"]`).forEach(el => {
+    el.classList.add('pulse-done');
+    el.addEventListener('animationend', () => el.classList.remove('pulse-done'), { once: true });
+  });
+}
+
+// ─── Streak ───────────────────────────────────────────────
+function recordPracticeToday() {
+  const today = new Date().toISOString().slice(0, 10);
+  const dates = new Set(JSON.parse(localStorage.getItem('lc_practice_dates') || '[]'));
+  dates.add(today);
+  localStorage.setItem('lc_practice_dates', JSON.stringify([...dates]));
+}
+
+function getStreak() {
+  const dates = new Set(JSON.parse(localStorage.getItem('lc_practice_dates') || '[]'));
+  const toKey = d => d.toISOString().slice(0, 10);
+  const cursor = new Date();
+  if (!dates.has(toKey(cursor))) {
+    cursor.setDate(cursor.getDate() - 1);
+    if (!dates.has(toKey(cursor))) return 0;
+  }
+  let streak = 0;
+  while (dates.has(toKey(cursor))) {
+    streak++;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return streak;
+}
+
+// ─── Map Path ─────────────────────────────────────────────
+function renderMapPath() {
+  const parts = PHASES.map((ph, i) => {
+    const total = byPhase(ph.id).length;
+    const done = byPhase(ph.id).filter(p => state.done.has(p.id)).length;
+    const complete = total > 0 && done === total;
+    const hasProgress = done > 0 && !complete;
+    const cls = complete ? 'complete' : hasProgress ? 'has-progress' : '';
+    const active = ph.id === state.phase ? 'active' : '';
+    const glow = complete ? `box-shadow:0 0 0 3px ${ph.color}40;` : '';
+    const badge = complete ? `<span class="map-badge">🏅</span>` : '';
+    const node = `
+      <div class="map-node ${cls} ${active}" style="--c:${ph.color};${glow}"
+           title="Phase ${ph.id} · ${ph.topic}（${done}/${total}）"
+           onclick="selectCategory(${ph.id}, '${ph.categories[0]}')">
+        ${PHASE_ICONS[ph.id]}${badge}
+      </div>`;
+    if (i === PHASES.length - 1) return node;
+    return node + `<div class="map-connector ${complete ? 'filled' : ''}" style="--c:${ph.color}"></div>`;
+  }).join('');
+  return `<div class="map-path">${parts}</div>`;
 }
 
 // ─── Sidebar ──────────────────────────────────────────────
@@ -40,6 +97,7 @@ function renderSidebar() {
   const total = PROBLEMS.length;
   const doneCount = PROBLEMS.filter(p => state.done.has(p.id)).length;
   const pct = Math.round((doneCount / total) * 100);
+  const streak = getStreak();
 
   const phaseNav = PHASES.map(ph => {
     const phaseProblems = byPhase(ph.id);
@@ -58,8 +116,8 @@ function renderSidebar() {
 
     return `
       <div class="phase-group">
-        <div class="week-header phase-header">
-          <span>${ph.icon} Phase ${ph.id} · ${ph.topic}</span>
+        <div class="week-header phase-header" style="background:${ph.color}14">
+          <span style="color:${ph.color}"><span class="icon-inline">${PHASE_ICONS[ph.id]}</span>Phase ${ph.id} · ${ph.topic}</span>
           <span class="week-count">${phaseDone}/${phaseProblems.length}</span>
         </div>
         <div class="category-list" style="border-color:${ph.color}">${categoryItems}</div>
@@ -73,7 +131,9 @@ function renderSidebar() {
         <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
         <div class="progress-label">${doneCount} / ${total} 題完成 (${pct}%)</div>
       </div>
+      <div class="streak-row ${streak > 0 ? 'active' : ''}">${streak > 0 ? `🔥 連續 ${streak} 天` : '刷一題點燃連續紀錄吧'}</div>
     </div>
+    ${renderMapPath()}
     <nav class="week-nav">${phaseNav}</nav>
     <div class="notes-btn ${state.mode === 'notes' ? 'active' : ''}" onclick="selectNotes()">
       📌 指針邊界速查
@@ -89,9 +149,9 @@ function renderProblemList() {
     const done = state.done.has(p.id);
     const active = p.id === state.problemId ? 'active' : '';
     return `
-      <div class="problem-card ${active} ${done ? 'done' : ''}" onclick="selectProblem('${p.id}')">
+      <div class="problem-card ${active} ${done ? 'done' : ''}" style="${active ? `border-left-color:${phase.color}` : ''}" onclick="selectProblem('${p.id}')">
         <div class="problem-card-row">
-          <span class="check-circle ${done ? 'checked' : ''}" onclick="event.stopPropagation();toggleDone('${p.id}')">
+          <span class="check-circle ${done ? 'checked' : ''}" data-done-pulse="${p.id}" onclick="event.stopPropagation();toggleDone('${p.id}')">
             ${done ? '✓' : ''}
           </span>
           <span class="problem-num">${p.id}</span>
@@ -105,8 +165,8 @@ function renderProblemList() {
   }).join('');
 
   document.getElementById('problem-list').innerHTML = `
-    <div class="list-header" style="border-color:${phase.color}">
-      <span style="color:${phase.color}">${phase.icon} Phase ${state.phase} · ${state.category}</span>
+    <div class="list-header" style="border-color:${phase.color};background:${phase.color}0d">
+      <span style="color:${phase.color}"><span class="icon-inline">${PHASE_ICONS[phase.id]}</span>Phase ${state.phase} · ${state.category}</span>
       <span class="list-topic">${phase.topic}</span>
     </div>
     ${cards}`;
@@ -170,11 +230,11 @@ function renderDetail() {
           <div class="detail-meta">
             ${diffBadge(p.difficulty)}
             <span class="pattern-tag">${p.pattern}</span>
-            <span class="week-tag" style="color:${phase.color}">${phase.icon} Phase ${p.phase} · ${p.category}</span>
+            <span class="week-tag" style="color:${phase.color}"><span class="icon-inline">${PHASE_ICONS[phase.id]}</span>Phase ${p.phase} · ${p.category}</span>
             <a href="${p.url}" target="_blank" class="lc-link">LeetCode ↗</a>
           </div>
         </div>
-        <button class="done-btn ${done ? 'done' : ''}" onclick="toggleDone('${p.id}')">
+        <button class="done-btn ${done ? 'done' : ''}" data-done-pulse="${p.id}" onclick="toggleDone('${p.id}')">
           ${done ? '✓ 完成' : '○ 標記完成'}
         </button>
       </div>

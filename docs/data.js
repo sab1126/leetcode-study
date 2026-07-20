@@ -1,14 +1,27 @@
 const PHASES = [
-  { id: 1, topic: 'Arrays',                 icon: '🔢', color: '#58d68d', categories: ['Arrays'] },
-  { id: 2, topic: 'Hash Table & Strings',    icon: '🔤', color: '#5dade2', categories: ['Hash Table', 'Strings'] },
-  { id: 3, topic: 'Matrix & Stack',          icon: '📚', color: '#af7ac5', categories: ['Matrix', 'Stack'] },
-  { id: 4, topic: 'Linked List & Binary Search', icon: '🔗', color: '#f0b27a', categories: ['Linked List', 'Binary Search'] },
-  { id: 5, topic: 'Recursion & Trees',       icon: '🌳', color: '#52be80', categories: ['Recursion', 'Binary Tree', 'Binary Search Tree'] },
-  { id: 6, topic: 'Heap, Tries & Graphs',    icon: '🕸️', color: '#ec7063', categories: ['Heap', 'Tries', 'Graphs'] },
-  { id: 7, topic: 'Dynamic Programming',     icon: '📐', color: '#f7dc6f', categories: ['Dynamic Programming'] },
-  { id: 8, topic: 'Bit Manipulation',        icon: '⚙️', color: '#85c1e9', categories: ['Bit Manipulation'] },
-  { id: 9, topic: '額外加碼（非 Grind75 正式清單）', icon: '⭐', color: '#bbbbbb', categories: ['Extra'] },
+  { id: 1, topic: 'Arrays',                 color: '#58d68d', categories: ['Arrays'] },
+  { id: 2, topic: 'Hash Table & Strings',    color: '#5dade2', categories: ['Hash Table', 'Strings'] },
+  { id: 3, topic: 'Matrix & Stack',          color: '#af7ac5', categories: ['Matrix', 'Stack'] },
+  { id: 4, topic: 'Linked List & Binary Search', color: '#f0b27a', categories: ['Linked List', 'Binary Search'] },
+  { id: 5, topic: 'Recursion & Trees',       color: '#52be80', categories: ['Recursion', 'Binary Tree', 'Binary Search Tree'] },
+  { id: 6, topic: 'Heap, Tries & Graphs',    color: '#ec7063', categories: ['Heap', 'Tries', 'Graphs'] },
+  { id: 7, topic: 'Dynamic Programming',     color: '#f7dc6f', categories: ['Dynamic Programming'] },
+  { id: 8, topic: 'Bit Manipulation',        color: '#85c1e9', categories: ['Bit Manipulation'] },
+  { id: 9, topic: '額外加碼（非 Grind75 正式清單）', color: '#bbbbbb', categories: ['Extra'] },
 ];
+
+// 9 個 Phase 的手繪 line-style icon（16x16、單一 stroke，取代 emoji）
+const PHASE_ICONS = {
+  1: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 13V9M8 13V5M13 13V2"/></svg>`,
+  2: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 6h10M3 10h10M6 2.5L5 13.5M10.5 2.5l-1 11"/></svg>`,
+  3: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2" width="10" height="3"/><rect x="3" y="6.5" width="10" height="3"/><rect x="3" y="11" width="10" height="3"/></svg>`,
+  4: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="5.5" cy="8" r="3"/><circle cx="10.5" cy="8" r="3"/></svg>`,
+  5: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 2v3M8 5L4 9M8 5l4 4M4 9v3M12 9v3"/><circle cx="8" cy="2" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="12.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="12.5" r="1.1" fill="currentColor" stroke="none"/></svg>`,
+  6: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 4.3L3.7 10.8M8 4.3l4.3 6.5M4.5 12h7"/><circle cx="8" cy="3" r="1.4" fill="currentColor" stroke="none"/><circle cx="3" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="13" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>`,
+  7: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14h3v-3h3V8h3V5h3V2"/></svg>`,
+  8: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1" y="6" width="2.6" height="4" fill="currentColor" stroke="none"/><rect x="5.1" y="6" width="2.6" height="4"/><rect x="9.2" y="6" width="2.6" height="4" fill="currentColor" stroke="none"/><rect x="13.3" y="6" width="1.7" height="4"/></svg>`,
+  9: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M8 1.5l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/></svg>`,
+};
 
 const PROBLEMS = [
   // ── Week 1 ──────────────────────────────────────────────
