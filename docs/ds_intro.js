@@ -315,4 +315,6 @@ const PROBLEM_DS = {
   '0133': 'graph',
   '0053': null,
   '0067': null,
+  '0039': null,
+  '0046': null,
 };

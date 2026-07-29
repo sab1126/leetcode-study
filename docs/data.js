@@ -1281,4 +1281,66 @@ class Trie:
         carry = total // 2
     return ''.join(reversed(result))`,
   },
+
+  // ── 加回 Combination Sum、Permutations：category（分類）跟 pattern（技巧）本來就是分開紀錄，
+  // 跟 Subsets/Letter Combinations 同樣是 Backtracking pattern 卻放進 Arrays/Recursion 分類一致 ──
+  {
+    id: '0039', num: 39,
+    title: 'Combination Sum', titleZh: '組合總和',
+    difficulty: 'Medium', phase: 1, category: 'Arrays', pattern: 'Backtracking（回溯）',
+    url: 'https://leetcode.com/problems/combination-sum/',
+    desc: '給一組候選數字和目標 target，找所有總和等於 target 的組合（每個數字可重複使用，組合不重複）。',
+    example: 'candidates=[2,3,6,7], target=7 → [[2,2,3],[7]]',
+    analogy: '走迷宮：每次選一個數字「走進去」，如果湊到 target 就記錄這條路；超過了就「退回來（回溯）」換另一條路試試。',
+    steps: [
+      '遞迴函數：backtrack(start, current, remaining)',
+      'remaining == 0 → 找到一組！存入結果',
+      'remaining < 0 → 超過了，退回',
+      '從 start 到末尾逐一嘗試每個候選數字',
+      '選擇 → 遞迴 → 撤銷選擇（pop，回溯）',
+    ],
+    timeComplexity: 'O(n^(T/M))（T=target, M=最小候選值）', spaceComplexity: 'O(T/M)',
+    code: `def combinationSum(candidates, target):
+    result = []
+    def backtrack(start, current, remaining):
+        if remaining == 0:
+            result.append(list(current))
+            return
+        for i in range(start, len(candidates)):
+            if candidates[i] > remaining: continue
+            current.append(candidates[i])
+            backtrack(i, current, remaining - candidates[i])
+            current.pop()  # 回溯！
+    backtrack(0, [], target)
+    return result`,
+  },
+  {
+    id: '0046', num: 46,
+    title: 'Permutations', titleZh: '全排列',
+    difficulty: 'Medium', phase: 5, category: 'Recursion', pattern: 'Backtracking（回溯）',
+    url: 'https://leetcode.com/problems/permutations/',
+    desc: '給一個無重複數字的陣列，回傳所有可能的全排列（每種順序都是一個排列）。',
+    example: '[1,2,3] → [[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]]（共 3!=6 種）',
+    analogy: '3 個人 A、B、C 坐 3 個位子有幾種坐法？第一個位子 3 選，第二個位子 2 選，第三個 1 選 = 6 種。回溯就是模擬這個過程。',
+    steps: [
+      '遞迴：每次從「還沒用過的數字」中選一個',
+      '加入目前排列',
+      '遞迴填下一個位置',
+      '填完所有位置 → 存入結果',
+      '退出遞迴時撤銷選擇（pop）',
+    ],
+    timeComplexity: 'O(n × n!)', spaceComplexity: 'O(n)',
+    code: `def permute(nums):
+    result = []
+    def backtrack(current, remaining):
+        if not remaining:
+            result.append(list(current))
+            return
+        for i in range(len(remaining)):
+            current.append(remaining[i])
+            backtrack(current, remaining[:i] + remaining[i+1:])
+            current.pop()
+    backtrack([], nums)
+    return result`,
+  },
 ];

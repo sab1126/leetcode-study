@@ -14,7 +14,7 @@
 
 **唯一沒能直接抓取的是官方原始出處** [techinterviewhandbook.org/grind75](https://www.techinterviewhandbook.org/grind75/)（該網域擋掉自動化抓取工具，回傳 403），上述三個來源都是它的鏡像/衍生版本，建議之後有疑慮可直接用瀏覽器人工核對官方頁面。
 
-「✅ 已收錄」欄位是對照你 repo 現有題目（v2，見 [題目清單_v2.md](題目清單_v2.md)）的結果。v2 移除了 Combination Sum(39)、Permutations(46)（這兩題原本被硬塞進 Arrays / Recursion 分類，不屬於 Backtracking 專屬分類），新增 22 題補齊各 Phase 空白分類。
+「✅ 已收錄」欄位是對照你 repo 現有題目（v2，見 [題目清單_v2.md](題目清單_v2.md)）的結果。v2 一開始移除了 Combination Sum(39)、Permutations(46)，新增 22 題補齊各 Phase 空白分類；後來重新考慮後把這兩題加回來——網站的資料結構本來就是 category（分類）跟 pattern（技巧）分開紀錄，新增的 Subsets、Letter Combinations 同樣是 Backtracking pattern 卻放在 Arrays / Recursion 分類，跟這兩題並無不同，加上兩題都是官方 75 題，移除反而降低了涵蓋率，故予以保留。
 
 ---
 
@@ -29,7 +29,7 @@
 | 5 | [57](https://leetcode.com/problems/insert-interval/) | Insert Interval | Medium | |
 | 6 | [15](https://leetcode.com/problems/3sum/) | 3Sum | Medium | ✅ |
 | 7 | [238](https://leetcode.com/problems/product-of-array-except-self/) | Product of Array Except Self | Medium | |
-| 8 | [39](https://leetcode.com/problems/combination-sum/) | Combination Sum | Medium | |
+| 8 | [39](https://leetcode.com/problems/combination-sum/) | Combination Sum | Medium | ✅ |
 | 9 | [56](https://leetcode.com/problems/merge-intervals/) | Merge Intervals | Medium | |
 | 10 | [75](https://leetcode.com/problems/sort-colors/) | Sort Colors | Medium | |
 | 11 | [11](https://leetcode.com/problems/container-with-most-water/) | Container With Most Water | Medium | ✅ |
@@ -94,7 +94,7 @@
 
 | # | 題號 | 題目 | 難度 | 已收錄 |
 |---|---|---|---|---|
-| 38 | [46](https://leetcode.com/problems/permutations/) | Permutations | Medium | |
+| 38 | [46](https://leetcode.com/problems/permutations/) | Permutations | Medium | ✅ |
 | 39 | [78](https://leetcode.com/problems/subsets/) | Subsets | Medium | ✅ |
 | 40 | [17](https://leetcode.com/problems/letter-combinations-of-a-phone-number/) | Letter Combinations of a Phone Number | Medium | ✅ |
 
@@ -174,4 +174,4 @@
 
 - 總題數：75
 - 難度：Easy 20 / Medium 46 / Hard 9
-- 目前 repo 已收錄：44 / 75（v2 版本，另有 House Robber、Longest Increasing Subsequence 2 題不屬於本清單，屬於額外補充題，詳見 [Blind75 vs Grind75 差異記錄](README.md)）
+- 目前 repo 已收錄：46 / 75（v2 版本，另有 House Robber、Longest Increasing Subsequence 2 題不屬於本清單，屬於額外補充題，詳見 [Blind75 vs Grind75 差異記錄](README.md)）
