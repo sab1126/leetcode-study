@@ -16,7 +16,7 @@
 | phase05_recursion_tree_bst | Phase 5 | Recursion、Binary Tree、Binary Search Tree |
 | phase06_heap_trie_graph | Phase 6 | Heap、Tries、Graphs |
 | phase07_dynamic_programming | Phase 7 | Dynamic Programming |
-| （尚無題目）Phase 8 | Phase 8 | Bit Manipulation |
+| phase08_bit_manipulation | Phase 8 | Bit Manipulation |
 | extra_beyond_grind75 | Phase 9 | 額外加碼（House Robber、LIS，非 Grind 75 正式清單） |
 
 ## 每題檔案命名規則

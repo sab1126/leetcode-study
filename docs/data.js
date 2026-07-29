@@ -669,64 +669,616 @@ def levelOrder(root):
     return max(dp)`,
   },
 
-  // ── Week 8 ──────────────────────────────────────────────
+  // ── v2 新增：22 題（補足 Phase 2 Hash Table / Phase 3 Matrix / Phase 5 Recursion / Phase 6 Heap・Tries / Phase 8 Bit Manipulation 等空白分類）──
   {
-    id: '0039', num: 39,
-    title: 'Combination Sum', titleZh: '組合總和',
-    difficulty: 'Medium', phase: 1, category: 'Arrays', pattern: 'Backtracking（回溯）',
-    url: 'https://leetcode.com/problems/combination-sum/',
-    desc: '給一組候選數字和目標 target，找所有總和等於 target 的組合（每個數字可重複使用，組合不重複）。',
-    example: 'candidates=[2,3,6,7], target=7 → [[2,2,3],[7]]',
-    analogy: '走迷宮：每次選一個數字「走進去」，如果湊到 target 就記錄這條路；超過了就「退回來（回溯）」換另一條路試試。',
+    id: '0169', num: 169,
+    title: 'Majority Element', titleZh: '多數元素',
+    difficulty: 'Easy', phase: 1, category: 'Arrays', pattern: 'Boyer-Moore Voting（投票淘汰法）',
+    url: 'https://leetcode.com/problems/majority-element/',
+    desc: '給你一個陣列 nums，回傳出現次數超過 n/2 的元素（題目保證一定存在）。',
+    example: '輸入：[2,2,1,1,1,2,2] → 輸出：2（出現 4 次 > 7/2）',
+    analogy: '像拔河比賽：候選人跟目前數字一樣就加分，不一樣就扣分，分數歸零就換候選人。因為多數元素出現次數過半，它一定撐得到最後。',
     steps: [
-      '遞迴函數：backtrack(start, current, remaining)',
-      'remaining == 0 → 找到一組！存入結果',
-      'remaining < 0 → 超過了，退回',
-      '從 start 到末尾逐一嘗試每個候選數字',
-      '選擇 → 遞迴 → 撤銷選擇（pop，回溯）',
+      'candidate = None, count = 0',
+      '數字等於 candidate → count+1；不等於 → count-1',
+      'count 歸零 → candidate 換成目前數字',
+      '最終 candidate 就是答案',
     ],
-    timeComplexity: 'O(n^(T/M))（T=target, M=最小候選值）', spaceComplexity: 'O(T/M)',
-    code: `def combinationSum(candidates, target):
+    timeComplexity: 'O(n)', spaceComplexity: 'O(1)',
+    code: `def majorityElement(nums):
+    candidate, count = None, 0
+    for num in nums:
+        if count == 0:
+            candidate = num
+        count += 1 if num == candidate else -1
+    return candidate`,
+  },
+  {
+    id: '0383', num: 383,
+    title: 'Ransom Note', titleZh: '勒索信',
+    difficulty: 'Easy', phase: 2, category: 'Hash Table', pattern: 'Hash Map 計數',
+    url: 'https://leetcode.com/problems/ransom-note/',
+    desc: '判斷能不能用 magazine 裡的字母（每個字母只能用一次）拼出 ransomNote。',
+    example: 'ransomNote="aa", magazine="aab" → True\nransomNote="aa", magazine="ab" → False',
+    analogy: '像剪報紙拼勒索信：先數清楚雜誌上每個字母有幾個（庫存），再檢查夠不夠用。',
+    steps: [
+      '用 Counter 數 magazine 每個字母的庫存',
+      '對 ransomNote 每個字母：庫存夠就扣 1，繼續',
+      '庫存不夠 → 回傳 False',
+      '全部扣完還夠 → 回傳 True',
+    ],
+    timeComplexity: 'O(m+n)', spaceComplexity: 'O(1)',
+    code: `def canConstruct(ransomNote, magazine):
+    supply = Counter(magazine)
+    for ch in ransomNote:
+        if supply[ch] <= 0:
+            return False
+        supply[ch] -= 1
+    return True`,
+  },
+  {
+    id: '0409', num: 409,
+    title: 'Longest Palindrome', titleZh: '最長回文長度',
+    difficulty: 'Easy', phase: 2, category: 'Strings', pattern: 'Hash Map 計數 + 奇偶配對',
+    url: 'https://leetcode.com/problems/longest-palindrome/',
+    desc: '用字串 s 的字母重新排列，能組出的最長回文字串長度是多少（不用回傳字串本身）。',
+    example: '輸入："abccccdd" → 輸出：7（例如 "dccaccd"）',
+    analogy: '回文要左右對稱，大部分字母要成雙成對放兩邊，最多只有一個字母能落單放正中間。',
+    steps: [
+      '數每個字母出現次數',
+      '偶數次的字母全部可用（左右對放）',
+      '奇數次的字母扣 1 個變偶數可用，記錄「有落單字母」',
+      '如果有落單字母，可以放正中間，長度 +1',
+    ],
+    timeComplexity: 'O(n)', spaceComplexity: 'O(1)',
+    code: `def longestPalindrome(s):
+    counts = Counter(s)
+    length, has_odd = 0, False
+    for c in counts.values():
+        if c % 2 == 0:
+            length += c
+        else:
+            length += c - 1
+            has_odd = True
+    return length + 1 if has_odd else length`,
+  },
+  {
+    id: '0438', num: 438,
+    title: 'Find All Anagrams in a String', titleZh: '字串中的所有字母異位詞',
+    difficulty: 'Medium', phase: 2, category: 'Strings', pattern: 'Sliding Window（固定窗口）+ Hash Map',
+    url: 'https://leetcode.com/problems/find-all-anagrams-in-a-string/',
+    desc: '找出 s 中所有 p 的字母異位詞的起始 index（字母相同、數量相同，順序不同）。',
+    example: 's="cbaebabacd", p="abc" → 輸出：[0, 6]',
+    analogy: 'p 是一張配方表，用長度=len(p) 的窗口在 s 上滑動，每次檢查窗口內容跟配方表是否完全一樣。',
+    steps: [
+      '算出 p 的字母計數表（need）',
+      '建立第一個窗口的字母計數（window）',
+      '窗口往右滑：加入新字母、移除最左邊舊字母',
+      'window 等於 need → 記錄起始 index',
+    ],
+    timeComplexity: 'O(n)', spaceComplexity: 'O(1)',
+    code: `def findAnagrams(s, p):
+    n, m = len(s), len(p)
     result = []
-    def backtrack(start, current, remaining):
-        if remaining == 0:
-            result.append(list(current))
-            return
-        for i in range(start, len(candidates)):
-            if candidates[i] > remaining: continue
-            current.append(candidates[i])
-            backtrack(i, current, remaining - candidates[i])
-            current.pop()  # 回溯！
-    backtrack(0, [], target)
+    need = Counter(p)
+    window = Counter(s[:m])
+    if window == need:
+        result.append(0)
+    for i in range(m, n):
+        window[s[i]] += 1
+        window[s[i - m]] -= 1
+        if window[s[i - m]] == 0:
+            del window[s[i - m]]
+        if window == need:
+            result.append(i - m + 1)
     return result`,
   },
   {
-    id: '0046', num: 46,
-    title: 'Permutations', titleZh: '全排列',
-    difficulty: 'Medium', phase: 5, category: 'Recursion', pattern: 'Backtracking（回溯）',
-    url: 'https://leetcode.com/problems/permutations/',
-    desc: '給一個無重複數字的陣列，回傳所有可能的全排列（每種順序都是一個排列）。',
-    example: '[1,2,3] → [[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]]（共 3!=6 種）',
-    analogy: '3 個人 A、B、C 坐 3 個位子有幾種坐法？第一個位子 3 選，第二個位子 2 選，第三個 1 選 = 6 種。回溯就是模擬這個過程。',
+    id: '0054', num: 54,
+    title: 'Spiral Matrix', titleZh: '螺旋矩陣',
+    difficulty: 'Medium', phase: 3, category: 'Matrix', pattern: 'Matrix 邊界收縮（模擬）',
+    url: 'https://leetcode.com/problems/spiral-matrix/',
+    desc: '給一個 m x n 矩陣，依照順時針螺旋順序回傳所有元素。',
+    example: '[[1,2,3],[4,5,6],[7,8,9]] → [1,2,3,6,9,8,7,4,5]',
+    analogy: '像剝洋蔥一圈一圈往內剝：上排左到右、右排上到下、下排右到左、左排下到上，繞完一圈邊界往內縮。',
     steps: [
-      '遞迴：每次從「還沒用過的數字」中選一個',
-      '加入目前排列',
-      '遞迴填下一個位置',
-      '填完所有位置 → 存入結果',
-      '退出遞迴時撤銷選擇（pop）',
+      '維護 top/bottom/left/right 四個邊界',
+      '依序走完上排、右排、下排、左排',
+      '每走完一排，對應邊界往內縮一格',
+      'top<=bottom 且 left<=right 才繼續繞圈',
     ],
-    timeComplexity: 'O(n × n!)', spaceComplexity: 'O(n)',
-    code: `def permute(nums):
+    timeComplexity: 'O(m×n)', spaceComplexity: 'O(1)',
+    code: `def spiralOrder(matrix):
     result = []
-    def backtrack(current, remaining):
-        if not remaining:
-            result.append(list(current))
-            return
-        for i in range(len(remaining)):
-            current.append(remaining[i])
-            backtrack(current, remaining[:i] + remaining[i+1:])
-            current.pop()
-    backtrack([], nums)
+    top, bottom = 0, len(matrix) - 1
+    left, right = 0, len(matrix[0]) - 1
+    while top <= bottom and left <= right:
+        for col in range(left, right + 1):
+            result.append(matrix[top][col])
+        top += 1
+        for row in range(top, bottom + 1):
+            result.append(matrix[row][right])
+        right -= 1
+        if top <= bottom:
+            for col in range(right, left - 1, -1):
+                result.append(matrix[bottom][col])
+            bottom -= 1
+        if left <= right:
+            for row in range(bottom, top - 1, -1):
+                result.append(matrix[row][left])
+            left += 1
     return result`,
+  },
+  {
+    id: '0155', num: 155,
+    title: 'Min Stack', titleZh: '最小堆疊',
+    difficulty: 'Medium', phase: 3, category: 'Stack', pattern: 'Stack（輔助堆疊同步紀錄狀態）',
+    url: 'https://leetcode.com/problems/min-stack/',
+    desc: '設計一個 Stack，除了 push/pop/top，還要能 O(1) 取得目前最小值。',
+    example: 'push(-2), push(0), push(-3) → getMin()=-3；pop() → getMin()=-2',
+    analogy: '疊盤子的同時，旁邊放一疊小抄，每疊一個就記下「目前為止看過最小的數字」，拿走盤子時小抄也一起撕掉。',
+    steps: [
+      '維護兩個 stack：正常存放元素、另一個存目前最小值',
+      'push 時：min_stack 也 push（新值比較小就更新，否則重複疊上目前最小值）',
+      'pop 時：兩個 stack 同步彈出',
+      'getMin() 直接看 min_stack 頂端',
+    ],
+    timeComplexity: 'O(1)（所有操作）', spaceComplexity: 'O(n)',
+    code: `class MinStack:
+    def __init__(self):
+        self.stack = []
+        self.min_stack = []
+
+    def push(self, val):
+        self.stack.append(val)
+        if not self.min_stack or val <= self.min_stack[-1]:
+            self.min_stack.append(val)
+        else:
+            self.min_stack.append(self.min_stack[-1])
+
+    def pop(self):
+        self.stack.pop()
+        self.min_stack.pop()
+
+    def top(self):
+        return self.stack[-1]
+
+    def getMin(self):
+        return self.min_stack[-1]`,
+  },
+  {
+    id: '0150', num: 150,
+    title: 'Evaluate Reverse Polish Notation', titleZh: '逆波蘭表達式求值',
+    difficulty: 'Medium', phase: 3, category: 'Stack', pattern: 'Stack（後綴表達式求值）',
+    url: 'https://leetcode.com/problems/evaluate-reverse-polish-notation/',
+    desc: '給一個逆波蘭表示法（後綴表達式）的 tokens 陣列，計算結果。',
+    example: '["2","1","+","3","*"] → (2+1)*3 = 9',
+    analogy: '逆波蘭不需要括號：運算子出現時，前面剛好就是它要用的兩個數字，用 stack 暫存數字即可。',
+    steps: [
+      '是數字 → push 進 stack',
+      '是運算子 → 彈出最上面兩個數字做運算',
+      '先彈出的是右運算元 b，後彈出的是左運算元 a，計算 a op b',
+      '結果 push 回去，最終 stack 剩一個數字就是答案',
+    ],
+    timeComplexity: 'O(n)', spaceComplexity: 'O(n)',
+    code: `def evalRPN(tokens):
+    stack = []
+    ops = {'+', '-', '*', '/'}
+    for token in tokens:
+        if token in ops:
+            b = stack.pop()
+            a = stack.pop()
+            if token == '+': stack.append(a + b)
+            elif token == '-': stack.append(a - b)
+            elif token == '*': stack.append(a * b)
+            else: stack.append(int(a / b))
+        else:
+            stack.append(int(token))
+    return stack[0]`,
+  },
+  {
+    id: '0876', num: 876,
+    title: 'Middle of the Linked List', titleZh: '鏈結串列的中間節點',
+    difficulty: 'Easy', phase: 4, category: 'Linked List', pattern: 'Fast & Slow Pointers（快慢指針）',
+    url: 'https://leetcode.com/problems/middle-of-the-linked-list/',
+    desc: '回傳鏈結串列的中間節點，如果有兩個中間節點，回傳第二個。',
+    example: '1→2→3→4→5 → 輸出 3→4→5',
+    analogy: '龜兔賽跑：兔子(fast)跑兩步，烏龜(slow)跑一步，兔子跑到終點時烏龜剛好在中間。',
+    steps: [
+      'slow、fast 都從 head 出發',
+      'fast 每次走兩步，slow 每次走一步',
+      'fast 走到底（None 或沒有下一步）時停止',
+      'slow 此時剛好在中間',
+    ],
+    timeComplexity: 'O(n)', spaceComplexity: 'O(1)',
+    code: `def middleNode(head):
+    slow = fast = head
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+    return slow`,
+  },
+  {
+    id: '0278', num: 278,
+    title: 'First Bad Version', titleZh: '第一個錯誤的版本',
+    difficulty: 'Easy', phase: 4, category: 'Binary Search', pattern: 'Binary Search（找邊界）',
+    url: 'https://leetcode.com/problems/first-bad-version/',
+    desc: '有 n 個版本，某版本開始壞掉（之後全壞），用 isBadVersion API 找第一個壞版本，呼叫次數要最少。',
+    example: 'n=5, bad=4 → [good,good,good,bad,bad] → 輸出：4',
+    analogy: '狀態是「前面全好、從某點開始全壞」的排列，這種左右不同狀態的邊界很適合二分搜尋。',
+    steps: [
+      'left=1, right=n',
+      'mid 是壞的 → 答案在 mid 或更左，right=mid',
+      'mid 是好的 → 答案在右邊，left=mid+1',
+      'left==right 時，就是第一個壞版本',
+    ],
+    timeComplexity: 'O(log n)', spaceComplexity: 'O(1)',
+    code: `def firstBadVersion(n, isBadVersion):
+    left, right = 1, n
+    while left < right:
+        mid = left + (right - left) // 2
+        if isBadVersion(mid):
+            right = mid
+        else:
+            left = mid + 1
+    return left`,
+  },
+  {
+    id: '0078', num: 78,
+    title: 'Subsets', titleZh: '子集合',
+    difficulty: 'Medium', phase: 5, category: 'Recursion', pattern: 'Backtracking（每個節點都是答案）',
+    url: 'https://leetcode.com/problems/subsets/',
+    desc: '給一個不含重複數字的陣列，回傳所有可能的子集合（含空集合和自己）。',
+    example: '[1,2,3] → [[],[1],[2],[1,2],[3],[1,3],[2,3],[1,2,3]]（共 2³=8 個）',
+    analogy: '每個數字只有「放進背包」或「不放」兩種命運，n 個數字共有 2ⁿ 種組合。',
+    steps: [
+      '遞迴函數 backtrack(start, current)',
+      '每次進入函數就先記錄目前的 current（不只葉節點）',
+      '從 start 開始嘗試加入後面的數字',
+      '選擇 → 遞迴 → 撤銷選擇（pop，回溯）',
+    ],
+    timeComplexity: 'O(n × 2ⁿ)', spaceComplexity: 'O(n)',
+    code: `def subsets(nums):
+    result = []
+    def backtrack(start, current):
+        result.append(list(current))
+        for i in range(start, len(nums)):
+            current.append(nums[i])
+            backtrack(i + 1, current)
+            current.pop()
+    backtrack(0, [])
+    return result`,
+  },
+  {
+    id: '0017', num: 17,
+    title: 'Letter Combinations of a Phone Number', titleZh: '電話號碼的字母組合',
+    difficulty: 'Medium', phase: 5, category: 'Recursion', pattern: 'Backtracking（多層選擇組合）',
+    url: 'https://leetcode.com/problems/letter-combinations-of-a-phone-number/',
+    desc: '給一串數字字串（2-9），依電話鍵盤字母對應，回傳所有可能的字母組合。',
+    example: '"23" → ["ad","ae","af","bd","be","bf","cd","ce","cf"]',
+    analogy: '像點餐：第一道菜選 a/b/c 之一，第二道菜選 d/e/f 之一，每種第一道菜都要搭配每種第二道菜。',
+    steps: [
+      '準備每個數字對應的字母表',
+      '遞迴決定第 index 位要選哪個字母',
+      'index 走到字串尾端 → 一組組合完成，記錄',
+      '否則對目前數字每個字母，選一個並遞迴決定下一位',
+    ],
+    timeComplexity: 'O(4ⁿ × n)', spaceComplexity: 'O(n)',
+    code: `def letterCombinations(digits):
+    if not digits:
+        return []
+    phone = {'2':'abc','3':'def','4':'ghi','5':'jkl',
+             '6':'mno','7':'pqrs','8':'tuv','9':'wxyz'}
+    result = []
+    def backtrack(index, current):
+        if index == len(digits):
+            result.append(current)
+            return
+        for letter in phone[digits[index]]:
+            backtrack(index + 1, current + letter)
+    backtrack(0, "")
+    return result`,
+  },
+  {
+    id: '0110', num: 110,
+    title: 'Balanced Binary Tree', titleZh: '平衡二元樹',
+    difficulty: 'Easy', phase: 5, category: 'Binary Tree', pattern: 'DFS 遞迴（順便計算高度剪枝）',
+    url: 'https://leetcode.com/problems/balanced-binary-tree/',
+    desc: '判斷二元樹是否高度平衡：每個節點的左右子樹高度差都不超過 1。',
+    example: '[3,9,20,null,null,15,7] → True\n[1,2,2,3,3,null,null,4,4] → False',
+    analogy: '檢查每個節點左右兩邊樹枝是否對稱，一邊比另一邊高出 2 層以上就不平衡。',
+    steps: [
+      'dfs(node) 回傳子樹高度，node 為 None → 0',
+      '遞迴算左右子樹高度，任一邊已回傳 -1（代表不平衡）就直接往上傳 -1',
+      '|左高度-右高度| > 1 → 回傳 -1（不平衡）',
+      '否則回傳 max(左, 右) + 1',
+    ],
+    timeComplexity: 'O(n)', spaceComplexity: 'O(h)',
+    code: `def isBalanced(root):
+    def dfs(node):
+        if not node:
+            return 0
+        left = dfs(node.left)
+        if left == -1: return -1
+        right = dfs(node.right)
+        if right == -1: return -1
+        if abs(left - right) > 1: return -1
+        return max(left, right) + 1
+    return dfs(root) != -1`,
+  },
+  {
+    id: '0543', num: 543,
+    title: 'Diameter of Binary Tree', titleZh: '二元樹的直徑',
+    difficulty: 'Easy', phase: 5, category: 'Binary Tree', pattern: 'DFS 遞迴（一邊算深度一邊記錄全域最大值）',
+    url: 'https://leetcode.com/problems/diameter-of-binary-tree/',
+    desc: '回傳二元樹的直徑：任兩節點間最長路徑經過的邊數，不一定經過根節點。',
+    example: '樹：1 的左子樹是 2(左右子節點 4、5)，右子樹是 3 → 最長路徑 4→2→1→3，輸出：3',
+    analogy: '經過某節點的最長路徑 = 左子樹最大深度 + 右子樹最大深度，整棵樹的直徑就是所有節點中這個值的最大值。',
+    steps: [
+      'dfs(node) 回傳這個節點的最大深度',
+      '過程中每個節點都檢查：左深度+右深度 是否比目前記錄的最大直徑大',
+      '是就更新全域最大直徑',
+      '遞迴完，全域最大直徑就是答案',
+    ],
+    timeComplexity: 'O(n)', spaceComplexity: 'O(h)',
+    code: `def diameterOfBinaryTree(root):
+    diameter = 0
+    def dfs(node):
+        nonlocal diameter
+        if not node:
+            return 0
+        left = dfs(node.left)
+        right = dfs(node.right)
+        diameter = max(diameter, left + right)
+        return max(left, right) + 1
+    dfs(root)
+    return diameter`,
+  },
+  {
+    id: '0098', num: 98,
+    title: 'Validate Binary Search Tree', titleZh: '驗證二元搜尋樹',
+    difficulty: 'Medium', phase: 5, category: 'Binary Search Tree', pattern: 'DFS 遞迴 + 邊界傳遞',
+    url: 'https://leetcode.com/problems/validate-binary-search-tree/',
+    desc: '判斷二元樹是否為有效 BST：每個節點的左子樹「整體」都要 < 它，右子樹「整體」都要 > 它。',
+    example: '[5,1,4,null,null,3,6] → False（4 在右子樹卻小於 5）',
+    analogy: '不是只比較直接的子節點，而是整個左/右子樹都要符合範圍——每個節點都帶著一個「合法範圍」往下傳。',
+    steps: [
+      'dfs(node, low, high)：node 值要落在 (low, high) 之間',
+      '往左走：右邊界收緊成目前節點的值',
+      '往右走：左邊界收緊成目前節點的值',
+      '任一節點超出範圍 → False',
+    ],
+    timeComplexity: 'O(n)', spaceComplexity: 'O(h)',
+    code: `def isValidBST(root):
+    def dfs(node, low, high):
+        if not node:
+            return True
+        if not (low < node.val < high):
+            return False
+        return dfs(node.left, low, node.val) and dfs(node.right, node.val, high)
+    return dfs(root, float('-inf'), float('inf'))`,
+  },
+  {
+    id: '0973', num: 973,
+    title: 'K Closest Points to Origin', titleZh: '最接近原點的 K 個點',
+    difficulty: 'Medium', phase: 6, category: 'Heap', pattern: 'Heap（維護 Top-K）',
+    url: 'https://leetcode.com/problems/k-closest-points-to-origin/',
+    desc: '給一堆座標點，回傳離原點最近的 k 個點。',
+    example: 'points=[[1,3],[-2,2]], k=1 → [[-2,2]]',
+    analogy: '像從一堆包裹挑最近的 k 個送貨：用大小固定為 k 的 max heap 維護「目前最近的 k 個」，堆頂是這 k 個裡最遠的。',
+    steps: [
+      '計算每個點的距離平方（不用開根號）',
+      'heap 未滿 k 個 → 直接放入',
+      'heap 已滿 → 新點比堆頂（最遠）更近 → 踢掉堆頂換新點',
+      '最終 heap 裡的點就是答案',
+    ],
+    timeComplexity: 'O(n log k)', spaceComplexity: 'O(k)',
+    code: `import heapq
+def kClosest(points, k):
+    heap = []
+    for x, y in points:
+        dist = x * x + y * y
+        if len(heap) < k:
+            heapq.heappush(heap, (-dist, [x, y]))
+        elif dist < -heap[0][0]:
+            heapq.heapreplace(heap, (-dist, [x, y]))
+    return [p for _, p in heap]`,
+  },
+  {
+    id: '0621', num: 621,
+    title: 'Task Scheduler', titleZh: '任務排程器',
+    difficulty: 'Medium', phase: 6, category: 'Heap', pattern: 'Greedy（找出現次數最多的任務決定骨架）',
+    url: 'https://leetcode.com/problems/task-scheduler/',
+    desc: '同一種任務兩次執行間必須間隔至少 n 個時間單位，求完成所有任務的最短總時間。',
+    example: 'tasks=["A","A","A","B","B","B"], n=2 → 輸出：8',
+    analogy: '出現次數最多的任務決定整體要花多久，先把它排好間隔（骨架），其他任務見縫插針塞進去。',
+    steps: [
+      '數每個任務出現次數，找出最大出現次數 max_count',
+      '算有幾種任務並列最多 max_count_tasks',
+      '骨架長度 = (max_count-1)×(n+1) + max_count_tasks',
+      '答案 = max(骨架長度, 任務總數)',
+    ],
+    timeComplexity: 'O(n)', spaceComplexity: 'O(1)',
+    code: `def leastInterval(tasks, n):
+    counts = Counter(tasks)
+    max_count = max(counts.values())
+    max_count_tasks = sum(1 for c in counts.values() if c == max_count)
+    skeleton = (max_count - 1) * (n + 1) + max_count_tasks
+    return max(skeleton, len(tasks))`,
+  },
+  {
+    id: '0208', num: 208,
+    title: 'Implement Trie (Prefix Tree)', titleZh: '實作字典樹',
+    difficulty: 'Medium', phase: 6, category: 'Tries', pattern: 'Trie（前綴樹）',
+    url: 'https://leetcode.com/problems/implement-trie-prefix-tree/',
+    desc: '實作 Trie：insert(word)、search(word)、startsWith(prefix)。',
+    example: 'insert("apple") → search("apple")=True, search("app")=False, startsWith("app")=True',
+    analogy: '像字典的分類架構：每層代表一個字母，"app" 和 "apple" 共用前面的路徑，只在末端分岔。',
+    steps: [
+      '每個節點有 children（{字母: 子節點}）和 is_end 標記',
+      'insert：沿字母路徑往下走，沒有節點就新建，最後標記 is_end',
+      'search：走完路徑且 is_end 為 True 才算找到',
+      'startsWith：只要路徑存在就算有這個前綴，不用檢查 is_end',
+    ],
+    timeComplexity: 'O(m)（m=單字長度）', spaceComplexity: 'O(total_chars)',
+    code: `class TrieNode:
+    def __init__(self):
+        self.children = {}
+        self.is_end = False
+
+class Trie:
+    def __init__(self):
+        self.root = TrieNode()
+    def insert(self, word):
+        node = self.root
+        for ch in word:
+            node = node.children.setdefault(ch, TrieNode())
+        node.is_end = True
+    def search(self, word):
+        node = self._walk(word)
+        return node is not None and node.is_end
+    def startsWith(self, prefix):
+        return self._walk(prefix) is not None
+    def _walk(self, s):
+        node = self.root
+        for ch in s:
+            if ch not in node.children:
+                return None
+            node = node.children[ch]
+        return node`,
+  },
+  {
+    id: '0139', num: 139,
+    title: 'Word Break', titleZh: '單字拆分',
+    difficulty: 'Medium', phase: 6, category: 'Tries', pattern: 'DP（一維，字串拆分）',
+    url: 'https://leetcode.com/problems/word-break/',
+    desc: '判斷字串 s 能不能拆成一段一段，每段都剛好是字典 wordDict 裡的單字（可重複使用）。',
+    example: 's="leetcode", wordDict=["leet","code"] → True',
+    analogy: '像拼字遊戲：把一長串字母切成好幾段，每段都要是合法單字。',
+    steps: [
+      'dp[i] = True 代表 s[0:i] 可以成功拆分，dp[0]=True',
+      '對每個 i，往回看每個切點 j',
+      'dp[j] 為 True 且 s[j:i] 在字典裡 → dp[i]=True',
+      '答案是 dp[len(s)]',
+    ],
+    timeComplexity: 'O(n²)', spaceComplexity: 'O(n)',
+    code: `def wordBreak(s, wordDict):
+    word_set = set(wordDict)
+    n = len(s)
+    dp = [False] * (n + 1)
+    dp[0] = True
+    for i in range(1, n + 1):
+        for j in range(i):
+            if dp[j] and s[j:i] in word_set:
+                dp[i] = True
+                break
+    return dp[n]`,
+  },
+  {
+    id: '0733', num: 733,
+    title: 'Flood Fill', titleZh: '洪水填充',
+    difficulty: 'Easy', phase: 6, category: 'Graphs', pattern: 'DFS on Grid',
+    url: 'https://leetcode.com/problems/flood-fill/',
+    desc: '從起始座標開始，把跟它顏色相同且相連（上下左右）的所有格子都改成新顏色。',
+    example: 'image=[[1,1,1],[1,1,0],[1,0,1]], sr=1, sc=1, color=2 → [[2,2,2],[2,2,0],[2,0,1]]',
+    analogy: '像小畫家的油漆桶工具：點一下，跟它顏色相同且相連的整片區域都被染成新顏色，像水一樣往外流。',
+    steps: [
+      '記住起始點的原始顏色 old_color',
+      'old_color 等於新顏色就直接回傳（避免無窮遞迴）',
+      'DFS：染色目前格子，往上下左右擴散',
+      '只有還是原始顏色的格子才繼續染色擴散',
+    ],
+    timeComplexity: 'O(m×n)', spaceComplexity: 'O(m×n)',
+    code: `def floodFill(image, sr, sc, color):
+    old_color = image[sr][sc]
+    if old_color == color:
+        return image
+    rows, cols = len(image), len(image[0])
+    def dfs(r, c):
+        if r < 0 or r >= rows or c < 0 or c >= cols or image[r][c] != old_color:
+            return
+        image[r][c] = color
+        dfs(r+1, c); dfs(r-1, c); dfs(r, c+1); dfs(r, c-1)
+    dfs(sr, sc)
+    return image`,
+  },
+  {
+    id: '0133', num: 133,
+    title: 'Clone Graph', titleZh: '複製圖',
+    difficulty: 'Medium', phase: 6, category: 'Graphs', pattern: 'DFS + Hash Map（處理有環圖）',
+    url: 'https://leetcode.com/problems/clone-graph/',
+    desc: '給一個無向連通圖裡的一個節點，回傳整個圖的深拷貝（完整複製）。',
+    analogy: '像複製人脈關係圖：每個人都要複製成新的一份，而且複製後的關係要連到新複製出來的人，不能連回舊的人。',
+    example: '1 認識 2、4，圖有環 → 複製後的圖結構要完全對應，但節點都是全新的',
+    steps: [
+      '用 Hash Map（visited）記錄「舊節點 → 新節點」',
+      'node 已在 visited → 直接回傳複製版（避免環造成無窮遞迴）',
+      '否則先建立新節點並登記進 visited，再遞迴複製每個鄰居',
+      '回傳新節點',
+    ],
+    timeComplexity: 'O(V+E)', spaceComplexity: 'O(V)',
+    code: `def cloneGraph(node):
+    if not node:
+        return None
+    visited = {}
+    def dfs(n):
+        if n in visited:
+            return visited[n]
+        clone = Node(n.val)
+        visited[n] = clone
+        for neighbor in n.neighbors:
+            clone.neighbors.append(dfs(neighbor))
+        return clone
+    return dfs(node)`,
+  },
+  {
+    id: '0053', num: 53,
+    title: 'Maximum Subarray', titleZh: '最大子陣列和',
+    difficulty: 'Medium', phase: 7, category: 'Dynamic Programming', pattern: "DP（Kadane's Algorithm）",
+    url: 'https://leetcode.com/problems/maximum-subarray/',
+    desc: '找出連續子陣列總和的最大值（子陣列至少 1 個元素）。',
+    example: '[-2,1,-3,4,-1,2,1,-5,4] → 輸出：6（[4,-1,2,1]）',
+    analogy: '像找股票連續幾天賺最多的區間：如果目前累積和是負的，對未來只會扯後腿，不如直接從現在重新開始算。',
+    steps: [
+      'cur_sum = max_sum = nums[0]',
+      '對後面每個數字：cur_sum = max(num, cur_sum + num)',
+      '每一步更新 max_sum = max(max_sum, cur_sum)',
+      '最終 max_sum 就是答案',
+    ],
+    timeComplexity: 'O(n)', spaceComplexity: 'O(1)',
+    code: `def maxSubArray(nums):
+    cur_sum = max_sum = nums[0]
+    for num in nums[1:]:
+        cur_sum = max(num, cur_sum + num)
+        max_sum = max(max_sum, cur_sum)
+    return max_sum`,
+  },
+  {
+    id: '0067', num: 67,
+    title: 'Add Binary', titleZh: '二進位加法',
+    difficulty: 'Easy', phase: 8, category: 'Bit Manipulation', pattern: '模擬進位加法',
+    url: 'https://leetcode.com/problems/add-binary/',
+    desc: '給兩個二進位字串 a、b，回傳它們相加的結果（二進位字串）。',
+    example: 'a="11", b="1" → 輸出："100"',
+    analogy: '像國小學的直式加法，只是這裡逢二進一而不是逢十進一，從最右邊往左逐位相加。',
+    steps: [
+      '兩個指針分別指向 a、b 最後一位，carry=0',
+      '每一位：這位的 a + 這位的 b + carry，算出 total',
+      'total % 2 是這一位結果，total // 2 是下一輪的 carry',
+      '兩字串走完後，若還有 carry，補在最前面',
+    ],
+    timeComplexity: 'O(max(m,n))', spaceComplexity: 'O(max(m,n))',
+    code: `def addBinary(a, b):
+    i, j = len(a) - 1, len(b) - 1
+    carry, result = 0, []
+    while i >= 0 or j >= 0 or carry:
+        total = carry
+        if i >= 0:
+            total += int(a[i]); i -= 1
+        if j >= 0:
+            total += int(b[j]); j -= 1
+        result.append(str(total % 2))
+        carry = total // 2
+    return ''.join(reversed(result))`,
   },
 ];
