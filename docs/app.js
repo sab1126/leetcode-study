@@ -5,14 +5,25 @@ const state = {
   problemId: null,
   mode: 'problem',   // 'problem' | 'notes'
   done: new Set(JSON.parse(localStorage.getItem('lc_done') || '[]')),
+  version: localStorage.getItem('lc_version_filter') || 'all',  // 'all' | 'v1' | 'v2' | 'v3'
 };
 
+const VERSIONS = ['v1', 'v2', 'v3'];
+if (!['all', ...VERSIONS].includes(state.version)) state.version = 'all';
+
 // ─── Helpers ──────────────────────────────────────────────
+// 依目前的版本篩選，列表、進度、地圖都只算看得到的題目
+function visibleProblems() {
+  return state.version === 'all' ? PROBLEMS : PROBLEMS.filter(p => p.version === state.version);
+}
 function byCategory(phaseId, category) {
-  return PROBLEMS.filter(p => p.phase === phaseId && p.category === category);
+  return visibleProblems().filter(p => p.phase === phaseId && p.category === category);
 }
 function byPhase(phaseId) {
-  return PROBLEMS.filter(p => p.phase === phaseId);
+  return visibleProblems().filter(p => p.phase === phaseId);
+}
+function versionBadge(v) {
+  return `<span class="ver-tag ver-${v}" title="題目清單 ${v} 加入">${v}</span>`;
 }
 function diffColor(d) {
   return d === 'Easy' ? '#3fb950' : d === 'Medium' ? '#d29922' : '#f85149';
@@ -93,10 +104,25 @@ function renderMapPath() {
 }
 
 // ─── Sidebar ──────────────────────────────────────────────
+function renderVersionFilter() {
+  const btn = (v, label) => {
+    const pool = v === 'all' ? PROBLEMS : PROBLEMS.filter(p => p.version === v);
+    const done = pool.filter(p => state.done.has(p.id)).length;
+    return `
+      <button class="ver-btn ${state.version === v ? 'active' : ''}" onclick="selectVersion('${v}')">
+        <span class="ver-btn-label">${label}</span>
+        <span class="ver-btn-count">${done}/${pool.length}</span>
+      </button>`;
+  };
+  return `<div class="ver-filter">${btn('all', '全部')}${VERSIONS.map(v => btn(v, v)).join('')}</div>`;
+}
+
 function renderSidebar() {
-  const total = PROBLEMS.length;
-  const doneCount = PROBLEMS.filter(p => state.done.has(p.id)).length;
-  const pct = Math.round((doneCount / total) * 100);
+  const pool = visibleProblems();
+  const total = pool.length;
+  const doneCount = pool.filter(p => state.done.has(p.id)).length;
+  const pct = total ? Math.round((doneCount / total) * 100) : 0;
+  const scope = state.version === 'all' ? '' : `${state.version}：`;
   const streak = getStreak();
 
   const phaseNav = PHASES.map(ph => {
@@ -129,10 +155,11 @@ function renderSidebar() {
       <div class="logo-title">LeetCode<br>刷題地圖</div>
       <div class="progress-wrap">
         <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
-        <div class="progress-label">${doneCount} / ${total} 題完成 (${pct}%)</div>
+        <div class="progress-label">${scope}${doneCount} / ${total} 題完成 (${pct}%)</div>
       </div>
       <div class="streak-row ${streak > 0 ? 'active' : ''}">${streak > 0 ? `🔥 連續 ${streak} 天` : '刷一題點燃連續紀錄吧'}</div>
     </div>
+    ${renderVersionFilter()}
     ${renderMapPath()}
     <nav class="week-nav">${phaseNav}</nav>
     <div class="notes-btn ${state.mode === 'notes' ? 'active' : ''}" onclick="selectNotes()">
@@ -162,17 +189,21 @@ function renderProblemList() {
         </div>
         <div class="problem-card-meta">
           ${diffBadge(p.difficulty)}
+          ${versionBadge(p.version)}
           <span class="pattern-tag">${p.pattern}</span>
         </div>
       </div>`;
   }).join('');
+
+  const empty = problems.length ? '' : `
+    <div class="list-empty">${state.version} 在這個分類沒有題目<br>切換到「全部」或其他版本看看</div>`;
 
   document.getElementById('problem-list').innerHTML = `
     <div class="list-header" style="border-color:${phase.color};background:${phase.color}0d">
       <span style="color:${phase.color}"><span class="icon-inline">${PHASE_ICONS[phase.id]}</span>Phase ${state.phase} · ${state.category}</span>
       <span class="list-topic">${phase.topic}</span>
     </div>
-    ${cards}`;
+    ${cards}${empty}`;
 }
 
 // ─── Problem Detail ───────────────────────────────────────
@@ -238,6 +269,7 @@ function renderDetail() {
           </div>
           <div class="detail-meta">
             ${diffBadge(p.difficulty)}
+            ${versionBadge(p.version)}
             <span class="pattern-tag">${p.pattern}</span>
             <span class="week-tag" style="color:${phase.color}"><span class="icon-inline">${PHASE_ICONS[phase.id]}</span>Phase ${p.phase} · ${p.category}</span>
             <a href="${p.url}" target="_blank" class="lc-link">LeetCode ↗</a>
@@ -337,6 +369,19 @@ function selectCategory(phaseId, category) {
   renderAll();
   if (isMobile()) {
     document.getElementById('problem-list').scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+function selectVersion(v) {
+  state.version = v;
+  localStorage.setItem('lc_version_filter', v);
+  // 目前這題不在篩選範圍內 → 取消選取，桌機版自動選這個分類的第一題
+  const current = PROBLEMS.find(x => x.id === state.problemId);
+  if (current && v !== 'all' && current.version !== v) state.problemId = null;
+  renderAll();
+  if (!isMobile() && state.mode === 'problem' && !state.problemId) {
+    const first = byCategory(state.phase, state.category)[0];
+    if (first) selectProblem(first.id);
   }
 }
 

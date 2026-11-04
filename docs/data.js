@@ -7,10 +7,9 @@ const PHASES = [
   { id: 6, topic: 'Heap, Tries & Graphs',    color: '#ec7063', categories: ['Heap', 'Tries', 'Graphs'] },
   { id: 7, topic: 'Dynamic Programming',     color: '#f7dc6f', categories: ['Dynamic Programming'] },
   { id: 8, topic: 'Bit Manipulation',        color: '#85c1e9', categories: ['Bit Manipulation'] },
-  { id: 9, topic: '額外加碼（非 Grind75 正式清單）', color: '#bbbbbb', categories: ['Extra'] },
 ];
 
-// 9 個 Phase 的手繪 line-style icon（16x16、單一 stroke，取代 emoji）
+// 8 個 Phase 的手繪 line-style icon（16x16、單一 stroke，取代 emoji）
 const PHASE_ICONS = {
   1: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 13V9M8 13V5M13 13V2"/></svg>`,
   2: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 6h10M3 10h10M6 2.5L5 13.5M10.5 2.5l-1 11"/></svg>`,
@@ -20,13 +19,12 @@ const PHASE_ICONS = {
   6: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 4.3L3.7 10.8M8 4.3l4.3 6.5M4.5 12h7"/><circle cx="8" cy="3" r="1.4" fill="currentColor" stroke="none"/><circle cx="3" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="13" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>`,
   7: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14h3v-3h3V8h3V5h3V2"/></svg>`,
   8: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1" y="6" width="2.6" height="4" fill="currentColor" stroke="none"/><rect x="5.1" y="6" width="2.6" height="4"/><rect x="9.2" y="6" width="2.6" height="4" fill="currentColor" stroke="none"/><rect x="13.3" y="6" width="1.7" height="4"/></svg>`,
-  9: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M8 1.5l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/></svg>`,
 };
 
 const PROBLEMS = [
   // ── Week 1 ──────────────────────────────────────────────
   {
-    id: '0001', num: 1,
+    id: '0001', num: 1, version: 'v1',
     title: 'Two Sum', titleZh: '兩數之和',
     difficulty: 'Easy', phase: 1, category: 'Arrays', pattern: 'Hash Map',
     url: 'https://leetcode.com/problems/two-sum/',
@@ -49,7 +47,7 @@ const PROBLEMS = [
         seen[num] = i`,
   },
   {
-    id: '0217', num: 217,
+    id: '0217', num: 217, version: 'v1',
     title: 'Contains Duplicate', titleZh: '是否有重複數字',
     difficulty: 'Easy', phase: 1, category: 'Arrays', pattern: 'Hash Set',
     url: 'https://leetcode.com/problems/contains-duplicate/',
@@ -72,7 +70,7 @@ const PROBLEMS = [
     return False`,
   },
   {
-    id: '0242', num: 242,
+    id: '0242', num: 242, version: 'v1',
     title: 'Valid Anagram', titleZh: '有效的字母異位詞',
     difficulty: 'Easy', phase: 2, category: 'Strings', pattern: 'Hash Map 計數',
     url: 'https://leetcode.com/problems/valid-anagram/',
@@ -94,7 +92,7 @@ def isAnagram(s, t):
     return Counter(s) == Counter(t)`,
   },
   {
-    id: '0121', num: 121,
+    id: '0121', num: 121, version: 'v1',
     title: 'Best Time to Buy and Sell Stock', titleZh: '買賣股票最佳時機',
     difficulty: 'Easy', phase: 1, category: 'Arrays', pattern: '一次遍歷 + 追蹤最小值',
     url: 'https://leetcode.com/problems/best-time-to-buy-and-sell-stock/',
@@ -117,7 +115,7 @@ def isAnagram(s, t):
     return max_profit`,
   },
   {
-    id: '0125', num: 125,
+    id: '0125', num: 125, version: 'v1',
     title: 'Valid Palindrome', titleZh: '驗證回文串',
     difficulty: 'Easy', phase: 2, category: 'Strings', pattern: 'Two Pointers',
     url: 'https://leetcode.com/problems/valid-palindrome/',
@@ -147,7 +145,7 @@ def isAnagram(s, t):
 
   // ── Week 2 ──────────────────────────────────────────────
   {
-    id: '0011', num: 11,
+    id: '0011', num: 11, version: 'v1',
     title: 'Container With Most Water', titleZh: '裝最多水的容器',
     difficulty: 'Medium', phase: 1, category: 'Arrays', pattern: 'Two Pointers（兩端夾）',
     url: 'https://leetcode.com/problems/container-with-most-water/',
@@ -175,7 +173,7 @@ def isAnagram(s, t):
     return max_water`,
   },
   {
-    id: '0015', num: 15,
+    id: '0015', num: 15, version: 'v1',
     title: '3Sum', titleZh: '三數之和',
     difficulty: 'Medium', phase: 1, category: 'Arrays', pattern: 'Sort + Two Pointers',
     url: 'https://leetcode.com/problems/3sum/',
@@ -209,7 +207,7 @@ def isAnagram(s, t):
     return result`,
   },
   {
-    id: '0003', num: 3,
+    id: '0003', num: 3, version: 'v1',
     title: 'Longest Substring Without Repeating Characters', titleZh: '最長不重複字元子字串',
     difficulty: 'Medium', phase: 2, category: 'Strings', pattern: 'Sliding Window',
     url: 'https://leetcode.com/problems/longest-substring-without-repeating-characters/',
@@ -237,7 +235,7 @@ def isAnagram(s, t):
 
   // ── Week 3 ──────────────────────────────────────────────
   {
-    id: '0020', num: 20,
+    id: '0020', num: 20, version: 'v1',
     title: 'Valid Parentheses', titleZh: '有效的括號',
     difficulty: 'Easy', phase: 3, category: 'Stack', pattern: 'Stack',
     url: 'https://leetcode.com/problems/valid-parentheses/',
@@ -264,7 +262,7 @@ def isAnagram(s, t):
     return len(stack) == 0`,
   },
   {
-    id: '0021', num: 21,
+    id: '0021', num: 21, version: 'v1',
     title: 'Merge Two Sorted Lists', titleZh: '合併兩個有序鏈結串列',
     difficulty: 'Easy', phase: 4, category: 'Linked List', pattern: 'Linked List Merge',
     url: 'https://leetcode.com/problems/merge-two-sorted-lists/',
@@ -294,7 +292,7 @@ def isAnagram(s, t):
     return dummy.next`,
   },
   {
-    id: '0206', num: 206,
+    id: '0206', num: 206, version: 'v1',
     title: 'Reverse Linked List', titleZh: '反轉鏈結串列',
     difficulty: 'Easy', phase: 4, category: 'Linked List', pattern: 'Linked List 指針操作',
     url: 'https://leetcode.com/problems/reverse-linked-list/',
@@ -320,7 +318,7 @@ def isAnagram(s, t):
     return prev`,
   },
   {
-    id: '0141', num: 141,
+    id: '0141', num: 141, version: 'v1',
     title: 'Linked List Cycle', titleZh: '鏈結串列是否有環',
     difficulty: 'Easy', phase: 4, category: 'Linked List', pattern: 'Fast & Slow Pointers（龜兔賽跑）',
     url: 'https://leetcode.com/problems/linked-list-cycle/',
@@ -346,7 +344,7 @@ def isAnagram(s, t):
 
   // ── Week 4 ──────────────────────────────────────────────
   {
-    id: '0704', num: 704,
+    id: '0704', num: 704, version: 'v1',
     title: 'Binary Search', titleZh: '二元搜尋',
     difficulty: 'Easy', phase: 4, category: 'Binary Search', pattern: 'Binary Search',
     url: 'https://leetcode.com/problems/binary-search/',
@@ -374,7 +372,7 @@ def isAnagram(s, t):
     return -1`,
   },
   {
-    id: '0033', num: 33,
+    id: '0033', num: 33, version: 'v1',
     title: 'Search in Rotated Sorted Array', titleZh: '旋轉排序陣列中搜尋',
     difficulty: 'Medium', phase: 4, category: 'Binary Search', pattern: 'Modified Binary Search',
     url: 'https://leetcode.com/problems/search-in-rotated-sorted-array/',
@@ -410,7 +408,7 @@ def isAnagram(s, t):
 
   // ── Week 5 ──────────────────────────────────────────────
   {
-    id: '0226', num: 226,
+    id: '0226', num: 226, version: 'v1',
     title: 'Invert Binary Tree', titleZh: '翻轉二元樹',
     difficulty: 'Easy', phase: 5, category: 'Binary Tree', pattern: 'DFS 遞迴',
     url: 'https://leetcode.com/problems/invert-binary-tree/',
@@ -435,7 +433,7 @@ def isAnagram(s, t):
     return root`,
   },
   {
-    id: '0104', num: 104,
+    id: '0104', num: 104, version: 'v1',
     title: 'Maximum Depth of Binary Tree', titleZh: '二元樹的最大深度',
     difficulty: 'Easy', phase: 5, category: 'Binary Tree', pattern: 'DFS 遞迴',
     url: 'https://leetcode.com/problems/maximum-depth-of-binary-tree/',
@@ -455,7 +453,7 @@ def isAnagram(s, t):
     return 1 + max(maxDepth(root.left), maxDepth(root.right))`,
   },
   {
-    id: '0102', num: 102,
+    id: '0102', num: 102, version: 'v1',
     title: 'Binary Tree Level Order Traversal', titleZh: '二元樹層次遍歷',
     difficulty: 'Medium', phase: 5, category: 'Binary Tree', pattern: 'BFS + Queue',
     url: 'https://leetcode.com/problems/binary-tree-level-order-traversal/',
@@ -485,7 +483,7 @@ def levelOrder(root):
     return result`,
   },
   {
-    id: '0235', num: 235,
+    id: '0235', num: 235, version: 'v1',
     title: 'Lowest Common Ancestor of a BST', titleZh: 'BST 的最近公共祖先',
     difficulty: 'Medium', phase: 5, category: 'Binary Search Tree', pattern: 'BST 特性利用',
     url: 'https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/',
@@ -512,7 +510,7 @@ def levelOrder(root):
 
   // ── Week 6 ──────────────────────────────────────────────
   {
-    id: '0200', num: 200,
+    id: '0200', num: 200, version: 'v1',
     title: 'Number of Islands', titleZh: '島嶼數量',
     difficulty: 'Medium', phase: 6, category: 'Graphs', pattern: 'DFS on Grid',
     url: 'https://leetcode.com/problems/number-of-islands/',
@@ -543,7 +541,7 @@ def levelOrder(root):
     return count`,
   },
   {
-    id: '0207', num: 207,
+    id: '0207', num: 207, version: 'v1',
     title: 'Course Schedule', titleZh: '課程安排（有向圖判環）',
     difficulty: 'Medium', phase: 6, category: 'Graphs', pattern: 'Graph Cycle Detection（DFS）',
     url: 'https://leetcode.com/problems/course-schedule/',
@@ -576,7 +574,7 @@ def levelOrder(root):
 
   // ── Week 7 ──────────────────────────────────────────────
   {
-    id: '0070', num: 70,
+    id: '0070', num: 70, version: 'v1',
     title: 'Climbing Stairs', titleZh: '爬樓梯',
     difficulty: 'Easy', phase: 7, category: 'Dynamic Programming', pattern: 'DP（費波那契）',
     url: 'https://leetcode.com/problems/climbing-stairs/',
@@ -599,7 +597,7 @@ def levelOrder(root):
     return prev1`,
   },
   {
-    id: '0322', num: 322,
+    id: '0322', num: 322, version: 'v1',
     title: 'Coin Change', titleZh: '零錢兌換',
     difficulty: 'Medium', phase: 7, category: 'Dynamic Programming', pattern: 'DP（Bottom-Up）',
     url: 'https://leetcode.com/problems/coin-change/',
@@ -622,56 +620,10 @@ def levelOrder(root):
                 dp[i] = min(dp[i], dp[i - coin] + 1)
     return dp[amount] if dp[amount] <= amount else -1`,
   },
-  {
-    id: '0198', num: 198,
-    title: 'House Robber', titleZh: '打家劫舍',
-    difficulty: 'Medium', phase: 9, category: 'Extra', pattern: 'DP（線性，每步做選擇）',
-    url: 'https://leetcode.com/problems/house-robber/',
-    desc: '一排房子各有一定金額，不能搶相鄰的兩間。求能搶到的最大金額。',
-    example: 'nums=[1,2,3,1] → 4（搶第1和第3間：1+3）\nnums=[2,7,9,3,1] → 12（搶2+9+1）',
-    analogy: '對每間房子做選擇：搶這間（nums[i] + 兩間前的最佳）或不搶（上一間的最佳）。兩者取大值就是到目前為止的最佳結果。',
-    steps: [
-      'dp[i] = 搶到第 i 間為止的最大金額',
-      'dp[0] = nums[0]，dp[1] = max(nums[0], nums[1])',
-      '從第 3 間起：dp[i] = max(dp[i-1], dp[i-2] + nums[i])',
-      '可以壓縮成兩個變數，不需要整個 dp 陣列',
-    ],
-    timeComplexity: 'O(n)', spaceComplexity: 'O(1)',
-    code: `def rob(nums):
-    if len(nums) == 1: return nums[0]
-    prev2, prev1 = nums[0], max(nums[0], nums[1])
-    for i in range(2, len(nums)):
-        curr = max(prev1, nums[i] + prev2)
-        prev2, prev1 = prev1, curr
-    return prev1`,
-  },
-  {
-    id: '0300', num: 300,
-    title: 'Longest Increasing Subsequence', titleZh: '最長遞增子序列（LIS）',
-    difficulty: 'Medium', phase: 9, category: 'Extra', pattern: 'DP（O(n²)）',
-    url: 'https://leetcode.com/problems/longest-increasing-subsequence/',
-    desc: '找出整數陣列中「嚴格遞增的子序列」的最長長度（子序列不需連續，但順序要保留）。',
-    example: '[10,9,2,5,3,7,101,18] → 4（例如 [2,3,7,101]）',
-    analogy: '就像找「持續上漲的股價走勢」，不必連續但必須由左到右越來越大。dp[i] = 以 nums[i] 結尾的最長遞增子序列長度。',
-    steps: [
-      'dp[i] 初始為 1（每個元素自己就是長度 1 的子序列）',
-      '對每個 i，看它前面所有 j（j < i）',
-      '如果 nums[j] < nums[i]：dp[i] = max(dp[i], dp[j] + 1)',
-      '最終答案是 max(dp)',
-    ],
-    timeComplexity: 'O(n²)', spaceComplexity: 'O(n)',
-    code: `def lengthOfLIS(nums):
-    dp = [1] * len(nums)
-    for i in range(1, len(nums)):
-        for j in range(i):
-            if nums[j] < nums[i]:
-                dp[i] = max(dp[i], dp[j] + 1)
-    return max(dp)`,
-  },
 
   // ── v2 新增：22 題（補足 Phase 2 Hash Table / Phase 3 Matrix / Phase 5 Recursion / Phase 6 Heap・Tries / Phase 8 Bit Manipulation 等空白分類）──
   {
-    id: '0169', num: 169,
+    id: '0169', num: 169, version: 'v2',
     title: 'Majority Element', titleZh: '多數元素',
     difficulty: 'Easy', phase: 1, category: 'Arrays', pattern: 'Boyer-Moore Voting（投票淘汰法）',
     url: 'https://leetcode.com/problems/majority-element/',
@@ -694,7 +646,7 @@ def levelOrder(root):
     return candidate`,
   },
   {
-    id: '0383', num: 383,
+    id: '0383', num: 383, version: 'v2',
     title: 'Ransom Note', titleZh: '勒索信',
     difficulty: 'Easy', phase: 2, category: 'Hash Table', pattern: 'Hash Map 計數',
     url: 'https://leetcode.com/problems/ransom-note/',
@@ -717,7 +669,7 @@ def levelOrder(root):
     return True`,
   },
   {
-    id: '0409', num: 409,
+    id: '0409', num: 409, version: 'v2',
     title: 'Longest Palindrome', titleZh: '最長回文長度',
     difficulty: 'Easy', phase: 2, category: 'Strings', pattern: 'Hash Map 計數 + 奇偶配對',
     url: 'https://leetcode.com/problems/longest-palindrome/',
@@ -743,7 +695,7 @@ def levelOrder(root):
     return length + 1 if has_odd else length`,
   },
   {
-    id: '0438', num: 438,
+    id: '0438', num: 438, version: 'v2',
     title: 'Find All Anagrams in a String', titleZh: '字串中的所有字母異位詞',
     difficulty: 'Medium', phase: 2, category: 'Strings', pattern: 'Sliding Window（固定窗口）+ Hash Map',
     url: 'https://leetcode.com/problems/find-all-anagrams-in-a-string/',
@@ -774,7 +726,7 @@ def levelOrder(root):
     return result`,
   },
   {
-    id: '0054', num: 54,
+    id: '0054', num: 54, version: 'v2',
     title: 'Spiral Matrix', titleZh: '螺旋矩陣',
     difficulty: 'Medium', phase: 3, category: 'Matrix', pattern: 'Matrix 邊界收縮（模擬）',
     url: 'https://leetcode.com/problems/spiral-matrix/',
@@ -810,7 +762,7 @@ def levelOrder(root):
     return result`,
   },
   {
-    id: '0155', num: 155,
+    id: '0155', num: 155, version: 'v2',
     title: 'Min Stack', titleZh: '最小堆疊',
     difficulty: 'Medium', phase: 3, category: 'Stack', pattern: 'Stack（輔助堆疊同步紀錄狀態）',
     url: 'https://leetcode.com/problems/min-stack/',
@@ -847,7 +799,7 @@ def levelOrder(root):
         return self.min_stack[-1]`,
   },
   {
-    id: '0150', num: 150,
+    id: '0150', num: 150, version: 'v2',
     title: 'Evaluate Reverse Polish Notation', titleZh: '逆波蘭表達式求值',
     difficulty: 'Medium', phase: 3, category: 'Stack', pattern: 'Stack（後綴表達式求值）',
     url: 'https://leetcode.com/problems/evaluate-reverse-polish-notation/',
@@ -877,7 +829,7 @@ def levelOrder(root):
     return stack[0]`,
   },
   {
-    id: '0876', num: 876,
+    id: '0876', num: 876, version: 'v2',
     title: 'Middle of the Linked List', titleZh: '鏈結串列的中間節點',
     difficulty: 'Easy', phase: 4, category: 'Linked List', pattern: 'Fast & Slow Pointers（快慢指針）',
     url: 'https://leetcode.com/problems/middle-of-the-linked-list/',
@@ -899,7 +851,7 @@ def levelOrder(root):
     return slow`,
   },
   {
-    id: '0278', num: 278,
+    id: '0278', num: 278, version: 'v2',
     title: 'First Bad Version', titleZh: '第一個錯誤的版本',
     difficulty: 'Easy', phase: 4, category: 'Binary Search', pattern: 'Binary Search（找邊界）',
     url: 'https://leetcode.com/problems/first-bad-version/',
@@ -924,7 +876,7 @@ def levelOrder(root):
     return left`,
   },
   {
-    id: '0078', num: 78,
+    id: '0078', num: 78, version: 'v2',
     title: 'Subsets', titleZh: '子集合',
     difficulty: 'Medium', phase: 5, category: 'Recursion', pattern: 'Backtracking（每個節點都是答案）',
     url: 'https://leetcode.com/problems/subsets/',
@@ -950,7 +902,7 @@ def levelOrder(root):
     return result`,
   },
   {
-    id: '0017', num: 17,
+    id: '0017', num: 17, version: 'v2',
     title: 'Letter Combinations of a Phone Number', titleZh: '電話號碼的字母組合',
     difficulty: 'Medium', phase: 5, category: 'Recursion', pattern: 'Backtracking（多層選擇組合）',
     url: 'https://leetcode.com/problems/letter-combinations-of-a-phone-number/',
@@ -980,7 +932,7 @@ def levelOrder(root):
     return result`,
   },
   {
-    id: '0110', num: 110,
+    id: '0110', num: 110, version: 'v2',
     title: 'Balanced Binary Tree', titleZh: '平衡二元樹',
     difficulty: 'Easy', phase: 5, category: 'Binary Tree', pattern: 'DFS 遞迴（順便計算高度剪枝）',
     url: 'https://leetcode.com/problems/balanced-binary-tree/',
@@ -1007,7 +959,7 @@ def levelOrder(root):
     return dfs(root) != -1`,
   },
   {
-    id: '0543', num: 543,
+    id: '0543', num: 543, version: 'v2',
     title: 'Diameter of Binary Tree', titleZh: '二元樹的直徑',
     difficulty: 'Easy', phase: 5, category: 'Binary Tree', pattern: 'DFS 遞迴（一邊算深度一邊記錄全域最大值）',
     url: 'https://leetcode.com/problems/diameter-of-binary-tree/',
@@ -1035,7 +987,7 @@ def levelOrder(root):
     return diameter`,
   },
   {
-    id: '0098', num: 98,
+    id: '0098', num: 98, version: 'v2',
     title: 'Validate Binary Search Tree', titleZh: '驗證二元搜尋樹',
     difficulty: 'Medium', phase: 5, category: 'Binary Search Tree', pattern: 'DFS 遞迴 + 邊界傳遞',
     url: 'https://leetcode.com/problems/validate-binary-search-tree/',
@@ -1059,7 +1011,7 @@ def levelOrder(root):
     return dfs(root, float('-inf'), float('inf'))`,
   },
   {
-    id: '0973', num: 973,
+    id: '0973', num: 973, version: 'v2',
     title: 'K Closest Points to Origin', titleZh: '最接近原點的 K 個點',
     difficulty: 'Medium', phase: 6, category: 'Heap', pattern: 'Heap（維護 Top-K）',
     url: 'https://leetcode.com/problems/k-closest-points-to-origin/',
@@ -1085,7 +1037,7 @@ def kClosest(points, k):
     return [p for _, p in heap]`,
   },
   {
-    id: '0621', num: 621,
+    id: '0621', num: 621, version: 'v2',
     title: 'Task Scheduler', titleZh: '任務排程器',
     difficulty: 'Medium', phase: 6, category: 'Heap', pattern: 'Greedy（找出現次數最多的任務決定骨架）',
     url: 'https://leetcode.com/problems/task-scheduler/',
@@ -1107,7 +1059,7 @@ def kClosest(points, k):
     return max(skeleton, len(tasks))`,
   },
   {
-    id: '0208', num: 208,
+    id: '0208', num: 208, version: 'v2',
     title: 'Implement Trie (Prefix Tree)', titleZh: '實作字典樹',
     difficulty: 'Medium', phase: 6, category: 'Tries', pattern: 'Trie（前綴樹）',
     url: 'https://leetcode.com/problems/implement-trie-prefix-tree/',
@@ -1148,7 +1100,7 @@ class Trie:
         return node`,
   },
   {
-    id: '0139', num: 139,
+    id: '0139', num: 139, version: 'v2',
     title: 'Word Break', titleZh: '單字拆分',
     difficulty: 'Medium', phase: 6, category: 'Tries', pattern: 'DP（一維，字串拆分）',
     url: 'https://leetcode.com/problems/word-break/',
@@ -1175,7 +1127,7 @@ class Trie:
     return dp[n]`,
   },
   {
-    id: '0733', num: 733,
+    id: '0733', num: 733, version: 'v2',
     title: 'Flood Fill', titleZh: '洪水填充',
     difficulty: 'Easy', phase: 6, category: 'Graphs', pattern: 'DFS on Grid',
     url: 'https://leetcode.com/problems/flood-fill/',
@@ -1203,7 +1155,7 @@ class Trie:
     return image`,
   },
   {
-    id: '0133', num: 133,
+    id: '0133', num: 133, version: 'v2',
     title: 'Clone Graph', titleZh: '複製圖',
     difficulty: 'Medium', phase: 6, category: 'Graphs', pattern: 'DFS + Hash Map（處理有環圖）',
     url: 'https://leetcode.com/problems/clone-graph/',
@@ -1232,7 +1184,7 @@ class Trie:
     return dfs(node)`,
   },
   {
-    id: '0053', num: 53,
+    id: '0053', num: 53, version: 'v2',
     title: 'Maximum Subarray', titleZh: '最大子陣列和',
     difficulty: 'Medium', phase: 7, category: 'Dynamic Programming', pattern: "DP（Kadane's Algorithm）",
     url: 'https://leetcode.com/problems/maximum-subarray/',
@@ -1254,7 +1206,7 @@ class Trie:
     return max_sum`,
   },
   {
-    id: '0067', num: 67,
+    id: '0067', num: 67, version: 'v2',
     title: 'Add Binary', titleZh: '二進位加法',
     difficulty: 'Easy', phase: 8, category: 'Bit Manipulation', pattern: '模擬進位加法',
     url: 'https://leetcode.com/problems/add-binary/',
@@ -1285,7 +1237,7 @@ class Trie:
   // ── 加回 Combination Sum、Permutations：category（分類）跟 pattern（技巧）本來就是分開紀錄，
   // 跟 Subsets/Letter Combinations 同樣是 Backtracking pattern 卻放進 Arrays/Recursion 分類一致 ──
   {
-    id: '0039', num: 39,
+    id: '0039', num: 39, version: 'v1',
     title: 'Combination Sum', titleZh: '組合總和',
     difficulty: 'Medium', phase: 1, category: 'Arrays', pattern: 'Backtracking（回溯）',
     url: 'https://leetcode.com/problems/combination-sum/',
@@ -1315,7 +1267,7 @@ class Trie:
     return result`,
   },
   {
-    id: '0046', num: 46,
+    id: '0046', num: 46, version: 'v1',
     title: 'Permutations', titleZh: '全排列',
     difficulty: 'Medium', phase: 5, category: 'Recursion', pattern: 'Backtracking（回溯）',
     url: 'https://leetcode.com/problems/permutations/',
@@ -1342,5 +1294,697 @@ class Trie:
             current.pop()
     backtrack([], nums)
     return result`,
+  },
+
+  // ── v3 新增：20 題（補齊 Grind 75 官方清單中所有非 Hard 題目）──
+  {
+    id: '0057', num: 57, version: 'v3',
+    title: 'Insert Interval', titleZh: '插入區間',
+    difficulty: 'Medium', phase: 1, category: 'Arrays', pattern: 'Intervals（區間掃描 + 合併）',
+    url: 'https://leetcode.com/problems/insert-interval/',
+    desc: '給一串已依起點排序、彼此不重疊的區間，插入一個新區間；跟新區間重疊的要合併，回傳結果依然排序且不重疊。',
+    example: 'intervals=[[1,3],[6,9]], newInterval=[2,5] → [[1,5],[6,9]]\nintervals=[[1,2],[3,5],[6,7],[8,10],[12,16]], newInterval=[4,8] → [[1,2],[3,10],[12,16]]',
+    analogy: '行事曆插入新會議：新會議之前就結束的照抄；跟新會議時間重疊的全部併成一個大會議；新會議之後才開始的也照抄。',
+    steps: [
+      '第 1 段：end < 新區間起點 → 完全在左邊，直接放進結果',
+      '第 2 段：start <= 新區間終點 → 重疊，把新區間撐大（起點取 min、終點取 max）',
+      '放入撐大後的新區間',
+      '第 3 段：剩下的都在右邊，直接放進結果',
+    ],
+    timeComplexity: 'O(n)', spaceComplexity: 'O(n)',
+    code: `def insert(intervals, newInterval):
+    result = []
+    i, n = 0, len(intervals)
+    new_start, new_end = newInterval
+
+    # 第 1 段：完全在新區間左邊
+    while i < n and intervals[i][1] < new_start:
+        result.append(intervals[i])
+        i += 1
+
+    # 第 2 段：重疊 → 合併
+    while i < n and intervals[i][0] <= new_end:
+        new_start = min(new_start, intervals[i][0])
+        new_end = max(new_end, intervals[i][1])
+        i += 1
+    result.append([new_start, new_end])
+
+    # 第 3 段：剩下的都在右邊
+    while i < n:
+        result.append(intervals[i])
+        i += 1
+    return result`,
+  },
+  {
+    id: '0238', num: 238, version: 'v3',
+    title: 'Product of Array Except Self', titleZh: '除自身以外陣列的乘積',
+    difficulty: 'Medium', phase: 1, category: 'Arrays', pattern: 'Prefix / Suffix Product（前綴積 + 後綴積）',
+    url: 'https://leetcode.com/problems/product-of-array-except-self/',
+    desc: '回傳陣列 answer，answer[i] 是 nums 中除了 nums[i] 以外所有數字的乘積。不能用除法，而且要 O(n)。',
+    example: '[1,2,3,4] → [24,12,8,6]\n[-1,1,0,-3,3] → [0,0,9,0,0]',
+    analogy: '排隊時先從隊頭走一趟，告訴每個人「你前面所有人的乘積」；再從隊尾走一趟，乘上「你後面所有人的乘積」。兩者相乘就是除了自己以外的乘積。',
+    steps: [
+      'answer 全部初始化為 1',
+      '由左往右：answer[i] = prefix（左邊乘積），再 prefix *= nums[i]',
+      '由右往左：answer[i] *= suffix（右邊乘積），再 suffix *= nums[i]',
+      '回傳 answer',
+    ],
+    timeComplexity: 'O(n)', spaceComplexity: 'O(1)（不含輸出陣列）',
+    code: `def productExceptSelf(nums):
+    n = len(nums)
+    answer = [1] * n
+
+    prefix = 1
+    for i in range(n):
+        answer[i] = prefix      # 左邊所有數字的乘積
+        prefix *= nums[i]
+
+    suffix = 1
+    for i in range(n - 1, -1, -1):
+        answer[i] *= suffix     # 再乘上右邊所有數字的乘積
+        suffix *= nums[i]
+
+    return answer`,
+  },
+  {
+    id: '0056', num: 56, version: 'v3',
+    title: 'Merge Intervals', titleZh: '合併區間',
+    difficulty: 'Medium', phase: 1, category: 'Arrays', pattern: 'Intervals（排序 + 合併）',
+    url: 'https://leetcode.com/problems/merge-intervals/',
+    desc: '給一堆（沒排序的）區間，把所有重疊的區間合併，回傳彼此不重疊的區間清單。',
+    example: '[[1,3],[2,6],[8,10],[15,18]] → [[1,6],[8,10],[15,18]]\n[[1,4],[4,5]] → [[1,5]]（端點相接也算重疊）',
+    analogy: '把一天的忙碌時段便利貼依開始時間排好，從左到右看：下一張接得上就延長目前這段，接不上就開新的一段。',
+    steps: [
+      '依起點排序',
+      '結果是空的，或 start > 最後一段的 end → 接不上，開新的一段',
+      '否則重疊 → 最後一段的 end = max(最後一段的 end, end)',
+      '回傳結果',
+    ],
+    timeComplexity: 'O(n log n)', spaceComplexity: 'O(n)',
+    code: `def merge(intervals):
+    intervals.sort(key=lambda x: x[0])
+    merged = []
+    for start, end in intervals:
+        if not merged or start > merged[-1][1]:
+            merged.append([start, end])          # 接不上 → 開新的一段
+        else:
+            merged[-1][1] = max(merged[-1][1], end)  # 重疊 → 延長
+    return merged`,
+  },
+  {
+    id: '0075', num: 75, version: 'v3',
+    title: 'Sort Colors', titleZh: '顏色分類',
+    difficulty: 'Medium', phase: 1, category: 'Arrays', pattern: 'Three Pointers（荷蘭國旗分區）',
+    url: 'https://leetcode.com/problems/sort-colors/',
+    desc: '陣列只包含 0、1、2，請原地排成 0 在前、1 在中、2 在後。不能用內建排序，最好只掃一趟。',
+    example: '[2,0,2,1,1,0] → [0,0,1,1,2,2]\n[2,0,1] → [0,1,2]',
+    analogy: '整理紅白藍三色球：手電筒從左往右照，紅球丟到左邊紅球區，藍球丟到右邊藍球區，白球留在原地。',
+    steps: [
+      'low = mid = 0，high = n-1（low 左邊全是 0，high 右邊全是 2）',
+      'nums[mid] == 0 → 跟 low 交換，low、mid 都 +1',
+      'nums[mid] == 1 → mid +1',
+      'nums[mid] == 2 → 跟 high 交換，high -1（mid 不動，換過來的還沒檢查）',
+      '直到 mid > high',
+    ],
+    timeComplexity: 'O(n)', spaceComplexity: 'O(1)',
+    code: `def sortColors(nums):
+    low, mid, high = 0, 0, len(nums) - 1
+    while mid <= high:
+        if nums[mid] == 0:
+            nums[low], nums[mid] = nums[mid], nums[low]
+            low += 1
+            mid += 1
+        elif nums[mid] == 1:
+            mid += 1
+        else:
+            nums[mid], nums[high] = nums[high], nums[mid]
+            high -= 1   # mid 不前進：換過來的數字還沒檢查`,
+  },
+  {
+    id: '0008', num: 8, version: 'v3',
+    title: 'String to Integer (atoi)', titleZh: '字串轉換整數',
+    difficulty: 'Medium', phase: 2, category: 'Strings', pattern: 'String Parsing（字串模擬 + 邊界處理）',
+    url: 'https://leetcode.com/problems/string-to-integer-atoi/',
+    desc: '把字串轉成 32 位元有號整數：跳過開頭空白 → 讀正負號 → 讀數字直到遇到非數字 → 超出 [-2³¹, 2³¹-1] 就夾到邊界。沒讀到數字回傳 0。',
+    example: '"42" → 42\n"   -042" → -42\n"1337c0d3" → 1337\n"words and 987" → 0\n"-91283472332" → -2147483648',
+    analogy: '櫃台人員看手寫金額單：略過前面空白，看有沒有寫正負號，一個一個數字讀下去，看到不是數字就不讀了，超過系統上限就填上限。',
+    steps: [
+      '指標 i 跳過開頭空白',
+      's[i] 是 + 或 - → 記下 sign，i 前進',
+      '當 s[i] 是數字：result = result × 10 + 該數字',
+      '每次乘完檢查 sign × result 是否超出範圍，超出就回傳邊界值',
+      '回傳 sign × result',
+    ],
+    timeComplexity: 'O(n)', spaceComplexity: 'O(1)',
+    code: `def myAtoi(s):
+    INT_MAX, INT_MIN = 2**31 - 1, -2**31
+    i, n = 0, len(s)
+
+    while i < n and s[i] == ' ':      # 1. 跳過空白
+        i += 1
+
+    sign = 1
+    if i < n and s[i] in '+-':        # 2. 正負號
+        sign = -1 if s[i] == '-' else 1
+        i += 1
+
+    result = 0
+    while i < n and s[i].isdigit():   # 3. 讀數字
+        result = result * 10 + int(s[i])
+        if sign * result > INT_MAX:   # 4. 夾到邊界
+            return INT_MAX
+        if sign * result < INT_MIN:
+            return INT_MIN
+        i += 1
+
+    return sign * result`,
+  },
+  {
+    id: '0005', num: 5, version: 'v3',
+    title: 'Longest Palindromic Substring', titleZh: '最長回文子字串',
+    difficulty: 'Medium', phase: 2, category: 'Strings', pattern: 'Expand Around Center（中心擴展法）',
+    url: 'https://leetcode.com/problems/longest-palindromic-substring/',
+    desc: '回傳字串 s 中最長的回文子字串（必須連續；回文 = 正讀反讀都一樣）。',
+    example: '"babad" → "bab"（"aba" 也對）\n"cbbd" → "bb"',
+    analogy: '回文像一面鏡子，從中心往兩邊看永遠對稱。站在每個可能的中心，左右同時伸手，抓到的字一樣就繼續往外伸。',
+    steps: [
+      'expand(left, right)：左右字元相同就一直往外擴，回傳回文範圍',
+      '每個 i 試兩種中心：奇數長度 expand(i, i)、偶數長度 expand(i, i+1)',
+      '記錄最長的那段',
+      '回傳最長回文',
+    ],
+    timeComplexity: 'O(n²)', spaceComplexity: 'O(1)',
+    code: `def longestPalindrome(s):
+    def expand(left, right):
+        while left >= 0 and right < len(s) and s[left] == s[right]:
+            left -= 1
+            right += 1
+        return left + 1, right - 1   # 停下時多走了一步
+
+    best_start, best_end = 0, 0
+    for i in range(len(s)):
+        for l, r in (expand(i, i), expand(i, i + 1)):  # 奇數、偶數中心
+            if r - l > best_end - best_start:
+                best_start, best_end = l, r
+    return s[best_start:best_end + 1]`,
+  },
+  {
+    id: '0232', num: 232, version: 'v3',
+    title: 'Implement Queue using Stacks', titleZh: '用堆疊實作佇列',
+    difficulty: 'Easy', phase: 3, category: 'Stack', pattern: 'Stack（兩個堆疊反轉順序）',
+    url: 'https://leetcode.com/problems/implement-queue-using-stacks/',
+    desc: '只用兩個 stack 實作 queue（先進先出），支援 push、pop、peek、empty。',
+    example: 'push(1), push(2), peek() → 1, pop() → 1, empty() → False',
+    analogy: '一疊盤子只能從最上面拿（後進先出），但把整疊盤子倒扣到另一個位置，順序就反過來了，最早放的跑到最上面 → 變成先進先出。',
+    steps: [
+      'push：一律放進 in_stack',
+      'peek / pop：從 out_stack 拿',
+      'out_stack 空了才把 in_stack 整疊倒過去（順序反轉一次）',
+      'empty：兩個 stack 都空才是空',
+    ],
+    timeComplexity: 'push O(1)，pop / peek 攤銷 O(1)', spaceComplexity: 'O(n)',
+    code: `class MyQueue:
+    def __init__(self):
+        self.in_stack = []
+        self.out_stack = []
+
+    def push(self, x):
+        self.in_stack.append(x)
+
+    def pop(self):
+        self.peek()
+        return self.out_stack.pop()
+
+    def peek(self):
+        if not self.out_stack:              # 空了才倒
+            while self.in_stack:
+                self.out_stack.append(self.in_stack.pop())
+        return self.out_stack[-1]
+
+    def empty(self):
+        return not self.in_stack and not self.out_stack`,
+  },
+  {
+    id: '0146', num: 146, version: 'v3',
+    title: 'LRU Cache', titleZh: '最近最少使用快取',
+    difficulty: 'Medium', phase: 4, category: 'Linked List', pattern: 'Hash Map + Doubly Linked List（設計題）',
+    url: 'https://leetcode.com/problems/lru-cache/',
+    desc: '設計容量為 capacity 的快取：get(key) 取值（沒有回傳 -1）；put(key, value) 新增或更新，超過容量時踢掉最久沒被用到的 key。get、put 都要 O(1)。',
+    example: 'capacity=2\nput(1,1), put(2,2), get(1) → 1\nput(3,3)（踢掉 2）, get(2) → -1',
+    analogy: '書桌只能放 2 本書，看完的書放到最上面；桌子滿了要放新書，就把壓在最下面（最久沒碰）的那本收回書櫃。',
+    steps: [
+      'Hash Map 存 {key: 節點} → O(1) 找到節點',
+      '雙向鏈結串列記錄使用順序：head 旁邊是最近用過，tail 旁邊是最久沒用',
+      'get：找到節點 → 搬到最前面 → 回傳值',
+      'put：已存在先移除，再把新節點放最前面',
+      '超過容量 → 刪掉 tail 前面的節點，也從 map 刪掉',
+    ],
+    timeComplexity: 'get / put 都是 O(1)', spaceComplexity: 'O(capacity)',
+    code: `class Node:
+    def __init__(self, key=0, val=0):
+        self.key, self.val = key, val
+        self.prev = self.next = None
+
+class LRUCache:
+    def __init__(self, capacity):
+        self.capacity = capacity
+        self.map = {}
+        self.head, self.tail = Node(), Node()   # 假頭、假尾
+        self.head.next, self.tail.prev = self.tail, self.head
+
+    def _remove(self, node):
+        node.prev.next = node.next
+        node.next.prev = node.prev
+
+    def _add_to_front(self, node):
+        node.prev, node.next = self.head, self.head.next
+        self.head.next.prev = node
+        self.head.next = node
+
+    def get(self, key):
+        if key not in self.map:
+            return -1
+        node = self.map[key]
+        self._remove(node)
+        self._add_to_front(node)
+        return node.val
+
+    def put(self, key, value):
+        if key in self.map:
+            self._remove(self.map[key])
+        node = Node(key, value)
+        self.map[key] = node
+        self._add_to_front(node)
+        if len(self.map) > self.capacity:
+            lru = self.tail.prev               # 最久沒用的
+            self._remove(lru)
+            del self.map[lru.key]`,
+  },
+  {
+    id: '0981', num: 981, version: 'v3',
+    title: 'Time Based Key-Value Store', titleZh: '基於時間的鍵值儲存',
+    difficulty: 'Medium', phase: 4, category: 'Binary Search', pattern: 'Binary Search（找最後一個 <= target）',
+    url: 'https://leetcode.com/problems/time-based-key-value-store/',
+    desc: '設計 TimeMap：set(key, value, timestamp) 存值；get(key, timestamp) 回傳 timestamp 當下或之前最後一次存的值，沒有就回傳 ""。同一個 key 的 timestamp 嚴格遞增。',
+    example: 'set("foo","bar",1)\nget("foo",1) → "bar"\nget("foo",3) → "bar"\nset("foo","bar2",4)\nget("foo",5) → "bar2"',
+    analogy: '查某一天的匯率：匯率表只記有變動的日子，要查 3 號就找「3 號當天或之前最近一次的紀錄」。',
+    steps: [
+      'Hash Map：{key: [(timestamp, value), ...]}，因 timestamp 遞增，清單天生有序',
+      'get 時在清單上二分搜尋',
+      '中間的 timestamp <= 目標 → 記為候選答案，往右找更晚的',
+      '中間的 timestamp > 目標 → 往左找',
+      '回傳最後的候選答案（沒有就是 ""）',
+    ],
+    timeComplexity: 'set O(1)，get O(log n)', spaceComplexity: 'O(n)',
+    code: `from collections import defaultdict
+
+class TimeMap:
+    def __init__(self):
+        self.store = defaultdict(list)
+
+    def set(self, key, value, timestamp):
+        self.store[key].append((timestamp, value))
+
+    def get(self, key, timestamp):
+        records = self.store[key]
+        result = ""
+        left, right = 0, len(records) - 1
+        while left <= right:
+            mid = (left + right) // 2
+            if records[mid][0] <= timestamp:
+                result = records[mid][1]   # 候選答案，再往右找更晚的
+                left = mid + 1
+            else:
+                right = mid - 1
+        return result`,
+  },
+  {
+    id: '0236', num: 236, version: 'v3',
+    title: 'Lowest Common Ancestor of a Binary Tree', titleZh: '二元樹的最近公共祖先',
+    difficulty: 'Medium', phase: 5, category: 'Binary Tree', pattern: 'DFS 遞迴（後序：由下往上回報）',
+    url: 'https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/',
+    desc: '在一棵普通二元樹（不是 BST）中，找出節點 p、q 的最近公共祖先。一個節點也可以是自己的祖先。',
+    example: '        3\n      /   \\\n     5     1\n    / \\   / \\\n   6   2 0   8\n      / \\\n     7   4\np=5, q=1 → 3\np=5, q=4 → 5',
+    analogy: '組織圖裡找兩個人最近的共同主管：每個主管問兩個部門「你們那邊有沒有他們？」兩邊都說有 → 我就是答案；只有一邊有 → 把那邊的回報往上傳。',
+    steps: [
+      '節點是空的 → 回傳 None；節點就是 p 或 q → 回傳自己',
+      'left = 往左子樹找，right = 往右子樹找',
+      'left、right 都有結果 → p、q 分在兩邊，目前節點就是 LCA',
+      '只有一邊有結果 → 回傳那一邊',
+    ],
+    timeComplexity: 'O(n)', spaceComplexity: 'O(h)',
+    code: `def lowestCommonAncestor(root, p, q):
+    if not root or root == p or root == q:
+        return root
+
+    left = lowestCommonAncestor(root.left, p, q)
+    right = lowestCommonAncestor(root.right, p, q)
+
+    if left and right:
+        return root      # p、q 分在兩邊 → 我就是 LCA
+    return left if left else right`,
+  },
+  {
+    id: '0199', num: 199, version: 'v3',
+    title: 'Binary Tree Right Side View', titleZh: '二元樹的右視圖',
+    difficulty: 'Medium', phase: 5, category: 'Binary Tree', pattern: 'BFS + Queue（層序遍歷取每層最後一個）',
+    url: 'https://leetcode.com/problems/binary-tree-right-side-view/',
+    desc: '站在二元樹右邊往左看，由上到下回傳看得到的節點值（也就是每一層最右邊的節點）。',
+    example: '     1\n    / \\\n   2   3\n    \\   \\\n     5   4\n→ [1, 3, 4]\n\n   1\n  /\n 2\n→ [1, 2]（右邊沒東西時，左邊的也看得到）',
+    analogy: '從大樓右側往裡看，每層樓只看得到最靠右的那間房。不是一直往右走就好，右邊沒房間時左邊的也會被看到。',
+    steps: [
+      'queue 放入 root',
+      '每一輪記下這層有幾個節點 level_size',
+      '依序取出這層的節點，把左右子節點加入 queue',
+      '取到這層最後一個（i == level_size-1）→ 加入答案',
+    ],
+    timeComplexity: 'O(n)', spaceComplexity: 'O(w)（w = 最寬那層）',
+    code: `from collections import deque
+
+def rightSideView(root):
+    if not root:
+        return []
+    result = []
+    queue = deque([root])
+    while queue:
+        level_size = len(queue)
+        for i in range(level_size):
+            node = queue.popleft()
+            if i == level_size - 1:
+                result.append(node.val)   # 這層最後一個
+            if node.left:
+                queue.append(node.left)
+            if node.right:
+                queue.append(node.right)
+    return result`,
+  },
+  {
+    id: '0105', num: 105, version: 'v3',
+    title: 'Construct Binary Tree from Preorder and Inorder Traversal', titleZh: '從前序與中序遍歷建構二元樹',
+    difficulty: 'Medium', phase: 5, category: 'Binary Tree', pattern: 'DFS 遞迴（分治）+ Hash Map',
+    url: 'https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/',
+    desc: '給同一棵樹的前序遍歷 preorder 和中序遍歷 inorder（值不重複），把原本的樹建回來。',
+    example: 'preorder=[3,9,20,15,7]\ninorder =[9,3,15,20,7]\n→     3\n     / \\\n    9  20\n      /  \\\n     15   7',
+    analogy: '前序告訴你「誰是老大」（第一個就是根），中序告訴你「老大左邊有誰、右邊有誰」。知道左邊有哪些人，就能切出左子樹，再對兩邊重複同樣的事。',
+    steps: [
+      '建 {值: 在 inorder 的位置}，找根位置變 O(1)',
+      '用指標 pre_idx 依序讀 preorder，讀到的就是目前子樹的根',
+      '在 inorder 找到根的位置 mid：左邊是左子樹，右邊是右子樹',
+      '先遞迴建左子樹、再建右子樹（跟前序順序一致）',
+      'inorder 範圍為空 → 回傳 None',
+    ],
+    timeComplexity: 'O(n)', spaceComplexity: 'O(n)',
+    code: `def buildTree(preorder, inorder):
+    index_map = {val: i for i, val in enumerate(inorder)}
+    pre_idx = 0
+
+    def build(left, right):
+        nonlocal pre_idx
+        if left > right:
+            return None
+        root_val = preorder[pre_idx]   # 前序依序取出的就是根
+        pre_idx += 1
+        root = TreeNode(root_val)
+        mid = index_map[root_val]
+        root.left = build(left, mid - 1)
+        root.right = build(mid + 1, right)
+        return root
+
+    return build(0, len(inorder) - 1)`,
+  },
+  {
+    id: '0230', num: 230, version: 'v3',
+    title: 'Kth Smallest Element in a BST', titleZh: '二元搜尋樹中第 K 小的元素',
+    difficulty: 'Medium', phase: 5, category: 'Binary Search Tree', pattern: 'BST 中序遍歷 = 排序（Stack 迭代）',
+    url: 'https://leetcode.com/problems/kth-smallest-element-in-a-bst/',
+    desc: '回傳二元搜尋樹中第 k 小的值（k 從 1 開始）。',
+    example: '       5\n      / \\\n     3   6\n    / \\\n   2   4\n  /\n 1\nk=3 → 3（由小到大：1,2,3,4,5,6）',
+    analogy: '書櫃已依編號排好，要找第 3 小的書，從最左邊一本一本數，數到第 3 本就停，不用把整排書都拿出來。',
+    steps: [
+      'BST 的中序遍歷（左 → 根 → 右）剛好由小到大',
+      '一路往左走到底，沿路節點放進 stack',
+      'pop 出來的就是目前最小的 → k -= 1，k 變 0 就是答案',
+      '轉到它的右子樹，重複',
+    ],
+    timeComplexity: 'O(h + k)', spaceComplexity: 'O(h)',
+    code: `def kthSmallest(root, k):
+    stack = []
+    node = root
+    while stack or node:
+        while node:                 # 一路往左走到底
+            stack.append(node)
+            node = node.left
+        node = stack.pop()          # 目前最小的
+        k -= 1
+        if k == 0:
+            return node.val
+        node = node.right`,
+  },
+  {
+    id: '0542', num: 542, version: 'v3',
+    title: '01 Matrix', titleZh: '01 矩陣',
+    difficulty: 'Medium', phase: 6, category: 'Graphs', pattern: 'Multi-source BFS（多起點 BFS）',
+    url: 'https://leetcode.com/problems/01-matrix/',
+    desc: '給一個只有 0 和 1 的矩陣，回傳同樣大小的矩陣：每格填「離它最近的 0 有幾步」（上下左右走）。',
+    example: '[[0,0,0],     [[0,0,0],\n [0,1,0],  →   [0,1,0],\n [1,1,1]]       [1,2,1]]',
+    analogy: '每個 0 是一個消防站，所有消防站同時派車出發，第 1 分鐘到得了的房子距離 1，第 2 分鐘到的距離 2……先被抵達的那次一定最近。',
+    steps: [
+      '所有 0 一次放進 queue 當起點；所有 1 先標成 -1（還沒算過）',
+      '從 queue 取出一格，看上下左右',
+      '鄰居是 -1 → 距離 = 自己 + 1，放進 queue',
+      'queue 空了就完成（BFS 保證第一次走到就是最短距離）',
+    ],
+    timeComplexity: 'O(m × n)', spaceComplexity: 'O(m × n)',
+    code: `from collections import deque
+
+def updateMatrix(mat):
+    rows, cols = len(mat), len(mat[0])
+    queue = deque()
+    for r in range(rows):
+        for c in range(cols):
+            if mat[r][c] == 0:
+                queue.append((r, c))   # 所有 0 都是起點
+            else:
+                mat[r][c] = -1         # 還沒算過
+
+    while queue:
+        r, c = queue.popleft()
+        for dr, dc in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
+            nr, nc = r + dr, c + dc
+            if 0 <= nr < rows and 0 <= nc < cols and mat[nr][nc] == -1:
+                mat[nr][nc] = mat[r][c] + 1
+                queue.append((nr, nc))
+    return mat`,
+  },
+  {
+    id: '0994', num: 994, version: 'v3',
+    title: 'Rotting Oranges', titleZh: '腐爛的橘子',
+    difficulty: 'Medium', phase: 6, category: 'Graphs', pattern: 'Multi-source BFS（多起點、按層計時）',
+    url: 'https://leetcode.com/problems/rotting-oranges/',
+    desc: '格子裡 0 = 空格、1 = 新鮮橘子、2 = 爛橘子。每分鐘爛橘子會讓上下左右的新鮮橘子變爛。回傳全部爛掉最少要幾分鐘；有橘子永遠不會爛就回傳 -1。',
+    example: '[[2,1,1],[1,1,0],[0,1,1]] → 4\n[[2,1,1],[0,1,1],[1,0,1]] → -1（左下角被隔開）\n[[0,2]] → 0',
+    analogy: '像傳染病擴散：所有感染源同時往外傳，每一輪傳一圈，數總共傳了幾輪，最後檢查還有沒有人沒被傳到。',
+    steps: [
+      '所有爛橘子放進 queue，同時數 fresh（新鮮橘子數）',
+      '當 queue 有東西且 fresh > 0：處理這一層所有爛橘子',
+      '相鄰的新鮮橘子 → 變 2、fresh -1、放進 queue',
+      '每處理完一層，minutes +1',
+      'fresh == 0 → 回傳 minutes；否則回傳 -1',
+    ],
+    timeComplexity: 'O(m × n)', spaceComplexity: 'O(m × n)',
+    code: `from collections import deque
+
+def orangesRotting(grid):
+    rows, cols = len(grid), len(grid[0])
+    queue = deque()
+    fresh = 0
+    for r in range(rows):
+        for c in range(cols):
+            if grid[r][c] == 2:
+                queue.append((r, c))
+            elif grid[r][c] == 1:
+                fresh += 1
+
+    minutes = 0
+    while queue and fresh > 0:
+        for _ in range(len(queue)):        # 這一層 = 這一分鐘
+            r, c = queue.popleft()
+            for dr, dc in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
+                nr, nc = r + dr, c + dc
+                if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == 1:
+                    grid[nr][nc] = 2
+                    fresh -= 1
+                    queue.append((nr, nc))
+        minutes += 1
+
+    return minutes if fresh == 0 else -1`,
+  },
+  {
+    id: '0721', num: 721, version: 'v3',
+    title: 'Accounts Merge', titleZh: '帳戶合併',
+    difficulty: 'Medium', phase: 6, category: 'Graphs', pattern: 'Union-Find（並查集，分群合併）',
+    url: 'https://leetcode.com/problems/accounts-merge/',
+    desc: '每筆帳戶是 [名字, email1, email2, ...]。兩筆帳戶有任何一個相同 email 就是同一個人，要合併（同名不代表同一人）。回傳 [名字, 排序後的所有 email]。',
+    example: '[["John","a@m","b@m"],\n ["John","a@m","c@m"],\n ["Mary","m@m"],\n ["John","j@m"]]\n→ [["John","a@m","b@m","c@m"], ["Mary","m@m"], ["John","j@m"]]',
+    analogy: '把每個 email 當成一個人，同一筆帳戶裡的 email 互相牽手；牽來牽去手連在一起的，就是同一個人的所有 email。',
+    steps: [
+      'parent[x]：x 往上的代表；find(x) 找到這群的老大（順便路徑壓縮）',
+      '每筆帳戶：每個 email 都跟第一個 email union，並記錄 email → 名字',
+      '每個 email 找老大，依老大分組',
+      '每組 email 排序，前面加上名字',
+    ],
+    timeComplexity: 'O(N log N)（N = email 總數，主要是排序）', spaceComplexity: 'O(N)',
+    code: `from collections import defaultdict
+
+def accountsMerge(accounts):
+    parent = {}
+
+    def find(x):
+        if parent[x] != x:
+            parent[x] = find(parent[x])   # 路徑壓縮
+        return parent[x]
+
+    def union(a, b):
+        parent[find(a)] = find(b)
+
+    email_to_name = {}
+    for account in accounts:
+        name, first_email = account[0], account[1]
+        for email in account[1:]:
+            if email not in parent:
+                parent[email] = email
+            email_to_name[email] = name
+            union(email, first_email)
+
+    groups = defaultdict(list)
+    for email in parent:
+        groups[find(email)].append(email)
+
+    return [[email_to_name[root]] + sorted(emails) for root, emails in groups.items()]`,
+  },
+  {
+    id: '0079', num: 79, version: 'v3',
+    title: 'Word Search', titleZh: '單詞搜尋',
+    difficulty: 'Medium', phase: 6, category: 'Graphs', pattern: 'DFS on Grid + Backtracking（網格回溯）',
+    url: 'https://leetcode.com/problems/word-search/',
+    desc: '判斷單字 word 能不能在字母格子裡沿著上下左右相鄰的格子連續拼出來，同一格在同一條路徑上只能用一次。',
+    example: 'board = [["A","B","C","E"],\n         ["S","F","C","S"],\n         ["A","D","E","E"]]\n"ABCCED" → True\n"SEE" → True\n"ABCB" → False（B 不能重複用）',
+    analogy: '玩字母迷宮：從某格出發，每步只能走上下左右，走錯就退回上一步換方向（回溯），走過的格子做記號避免繞回來。',
+    steps: [
+      '每一格都試著當起點，呼叫 dfs(r, c, 0)',
+      'i == len(word) → 全部拼完，成功',
+      '出界 / 字母不對 / 已經走過 → 失敗',
+      '把這格暫時改成 #（標記走過）→ 往四個方向找下一個字母',
+      '回來時還原這格（回溯）',
+    ],
+    timeComplexity: 'O(m × n × 3^L)（L = word 長度）', spaceComplexity: 'O(L)',
+    code: `def exist(board, word):
+    rows, cols = len(board), len(board[0])
+
+    def dfs(r, c, i):
+        if i == len(word):
+            return True
+        if r < 0 or r >= rows or c < 0 or c >= cols or board[r][c] != word[i]:
+            return False
+        temp = board[r][c]
+        board[r][c] = '#'                  # 標記走過
+        found = (dfs(r + 1, c, i + 1) or dfs(r - 1, c, i + 1) or
+                 dfs(r, c + 1, i + 1) or dfs(r, c - 1, i + 1))
+        board[r][c] = temp                 # 回溯：還原
+        return found
+
+    for r in range(rows):
+        for c in range(cols):
+            if dfs(r, c, 0):
+                return True
+    return False`,
+  },
+  {
+    id: '0310', num: 310, version: 'v3',
+    title: 'Minimum Height Trees', titleZh: '最小高度樹',
+    difficulty: 'Medium', phase: 6, category: 'Graphs', pattern: 'Topological Sort / BFS 剝洋蔥（剝葉子）',
+    url: 'https://leetcode.com/problems/minimum-height-trees/',
+    desc: '一棵 n 個節點的樹（無向邊 edges），任何節點都能當根。回傳所有能讓樹高度最小的根（答案只會有 1 或 2 個）。',
+    example: 'n=4, edges=[[1,0],[1,2],[1,3]] → [1]\nn=6, edges=[[3,0],[3,1],[3,2],[3,4],[5,4]] → [3,4]',
+    analogy: '在村莊之間蓋活動中心，要讓最遠的村莊走過來最近，答案在地圖正中央。從最外圍開始剝洋蔥：每輪拿掉只連一條路的村莊（葉子），剩最後 1～2 個就是中心。',
+    steps: [
+      'n == 1 → 回傳 [0]',
+      '建鄰接表，度數為 1 的節點是葉子',
+      '剩下節點數 > 2 時：拿掉這批葉子，鄰居的邊數 -1',
+      '鄰居只剩 1 條邊 → 成為下一批葉子',
+      '最後剩下的那批葉子就是答案',
+    ],
+    timeComplexity: 'O(n)', spaceComplexity: 'O(n)',
+    code: `def findMinHeightTrees(n, edges):
+    if n == 1:
+        return [0]
+    adj = [set() for _ in range(n)]
+    for a, b in edges:
+        adj[a].add(b)
+        adj[b].add(a)
+
+    leaves = [i for i in range(n) if len(adj[i]) == 1]
+    remaining = n
+    while remaining > 2:
+        remaining -= len(leaves)
+        new_leaves = []
+        for leaf in leaves:
+            neighbor = adj[leaf].pop()       # 葉子只有一個鄰居
+            adj[neighbor].remove(leaf)
+            if len(adj[neighbor]) == 1:
+                new_leaves.append(neighbor)
+        leaves = new_leaves
+    return leaves`,
+  },
+  {
+    id: '0416', num: 416, version: 'v3',
+    title: 'Partition Equal Subset Sum', titleZh: '分割等和子集',
+    difficulty: 'Medium', phase: 7, category: 'Dynamic Programming', pattern: 'DP（0/1 背包，一維倒序更新）',
+    url: 'https://leetcode.com/problems/partition-equal-subset-sum/',
+    desc: '判斷正整數陣列 nums 能不能分成兩組總和相等的子集。',
+    example: '[1,5,11,5] → True（[1,5,5] 和 [11]）\n[1,2,3,5] → False（總和 11 是奇數）',
+    analogy: '一堆行李想平分給兩個人提，等於問「能不能挑出幾件行李剛好是總重的一半」。每件行李只有拿或不拿 → 0/1 背包。',
+    steps: [
+      '總和是奇數 → False；target = 總和 / 2',
+      'dp[s] = 能不能挑出一些數字湊到 s；dp[0] = True',
+      '每個 num：s 從 target 倒數到 num，dp[s] = dp[s] or dp[s - num]',
+      '倒序是為了確保每個數字只用一次',
+      '回傳 dp[target]',
+    ],
+    timeComplexity: 'O(n × target)', spaceComplexity: 'O(target)',
+    code: `def canPartition(nums):
+    total = sum(nums)
+    if total % 2 == 1:
+        return False
+    target = total // 2
+
+    dp = [False] * (target + 1)
+    dp[0] = True
+    for num in nums:
+        for s in range(target, num - 1, -1):   # 倒序：每個 num 只用一次
+            dp[s] = dp[s] or dp[s - num]
+    return dp[target]`,
+  },
+  {
+    id: '0062', num: 62, version: 'v3',
+    title: 'Unique Paths', titleZh: '不同路徑',
+    difficulty: 'Medium', phase: 7, category: 'Dynamic Programming', pattern: 'DP（二維格子路徑，壓縮成一維）',
+    url: 'https://leetcode.com/problems/unique-paths/',
+    desc: '機器人從 m × n 格子的左上角出發，每次只能往右或往下，走到右下角有幾條不同路徑？',
+    example: 'm=3, n=7 → 28\nm=3, n=2 → 3（右下下、下右下、下下右）',
+    analogy: '棋盤式街道只能往東或往南。到某個路口的最後一步，不是從上面下來就是從左邊過來，所以走法數 = 上面路口 + 左邊路口。',
+    steps: [
+      'dp[r][c] = 走到 (r, c) 的走法數',
+      '第一列、第一欄都只有 1 種走法',
+      '其他格：dp[r][c] = dp[r-1][c] + dp[r][c-1]',
+      '空間優化：只留一列 row，row[c] += row[c-1]',
+    ],
+    timeComplexity: 'O(m × n)', spaceComplexity: 'O(n)',
+    code: `def uniquePaths(m, n):
+    row = [1] * n                 # 第一列每格都是 1
+    for _ in range(1, m):
+        for c in range(1, n):
+            row[c] += row[c - 1]  # 上面（舊 row[c]）+ 左邊
+    return row[n - 1]`,
   },
 ];

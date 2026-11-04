@@ -95,7 +95,7 @@
 9. Dynamic Programming（動態規劃）
    ──────────────────────────────
    用在：最優化問題、計數問題
-   例題：Climbing Stairs、Coin Change、House Robber、LIS
+   例題：Climbing Stairs、Coin Change、Unique Paths、Partition Equal Subset Sum
    關鍵：「問題可以分解成子問題，子問題有重疊」→ DP
    框架：
      # 定義 dp 含義

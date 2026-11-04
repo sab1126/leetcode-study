@@ -104,6 +104,32 @@ a:hover { text-decoration: underline; }
 }
 .streak-row.active { color: #f7b955; font-weight: 600; }
 
+/* ── Sidebar: Version Filter ─────────────────────────────── */
+.ver-filter {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.ver-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 4px 0;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text2);
+  font-family: inherit;
+  cursor: pointer;
+}
+.ver-btn:hover { border-color: var(--text2); color: var(--text); }
+.ver-btn.active { border-color: var(--accent); color: var(--text); background: rgba(88, 166, 255, 0.1); }
+.ver-btn-label { font-size: 0.74rem; font-weight: 600; }
+.ver-btn-count { font-size: 0.62rem; color: var(--text2); }
+
 /* ── Sidebar: Map Path ───────────────────────────────────── */
 .map-path {
   display: flex;
@@ -282,6 +308,29 @@ a:hover { text-decoration: underline; }
 }
 .week-tag { font-size: 0.72rem; }
 .lc-link { font-size: 0.72rem; color: var(--accent); }
+
+/* 版本標籤：只用外框 + 灰階深淺，避免跟難度色、Phase 色混在一起 */
+.ver-tag {
+  display: inline-block;
+  padding: 0 6px;
+  border: 1px solid;
+  border-radius: 4px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1.5;
+  flex-shrink: 0;
+}
+.ver-v1 { color: #8b949e; border-color: #484f58; }
+.ver-v2 { color: #adbac7; border-color: #6e7681; }
+.ver-v3 { color: #e6edf3; border-color: #adbac7; }
+
+.list-empty {
+  padding: 24px 16px;
+  text-align: center;
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: var(--text2);
+}
 
 /* ── Detail View ─────────────────────────────────────────── */
 .empty-state {

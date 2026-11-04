@@ -3,7 +3,9 @@
 **時程**：8 週（2026/06 - 2026/08）  
 **策略**：Grind 75 + 模式導向學習
 
-分類架構對齊官方 [Grind75_完整清單.md](Grind75_完整清單.md) 的 8 個 Phase（詳見該檔案的可靠性說明），額外加一個「Phase 9：額外加碼」放不屬於 Grind 75 正式 75 題、但補充練習的題目。
+分類架構對齊官方 [Grind75_完整清單.md](Grind75_完整清單.md) 的 8 個 Phase（詳見該檔案的可靠性說明）。
+
+目前收錄 Grind 75 中**所有非 Hard 題目，共 66 題**（v1 24 題、v2 22 題、v3 20 題），完整清單見 [題目清單_v3.md](題目清單_v3.md)。網站上每題都會標出是哪個版本加入的，也可以依版本篩選。
 
 ## 資料夾結構
 
@@ -17,7 +19,6 @@
 | phase06_heap_trie_graph | Phase 6 | Heap、Tries、Graphs |
 | phase07_dynamic_programming | Phase 7 | Dynamic Programming |
 | phase08_bit_manipulation | Phase 8 | Bit Manipulation |
-| extra_beyond_grind75 | Phase 9 | 額外加碼（House Robber、LIS，非 Grind 75 正式清單） |
 
 ## 每題檔案命名規則
 
