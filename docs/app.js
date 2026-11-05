@@ -199,7 +199,7 @@ function renderProblemList() {
     <div class="list-empty">${state.version} 在這個分類沒有題目<br>切換到「全部」或其他版本看看</div>`;
 
   document.getElementById('problem-list').innerHTML = `
-    <div class="list-header" style="border-color:${phase.color};background:${phase.color}0d">
+    <div class="list-header" style="border-color:${phase.color};background:linear-gradient(${phase.color}0d, ${phase.color}0d), var(--bg)">
       <span style="color:${phase.color}"><span class="icon-inline">${PHASE_ICONS[phase.id]}</span>Phase ${state.phase} · ${state.category}</span>
       <span class="list-topic">${phase.topic}</span>
     </div>
