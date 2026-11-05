@@ -152,7 +152,7 @@ function renderSidebar() {
 
   document.getElementById('sidebar').innerHTML = `
     <div class="sidebar-logo">
-      <div class="logo-title">LeetCode<br>刷題地圖</div>
+      <div class="logo-title">LeetCode Study</div>
       <div class="progress-wrap">
         <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
         <div class="progress-label">${scope}${doneCount} / ${total} 題完成 (${pct}%)</div>
