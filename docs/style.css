@@ -107,7 +107,7 @@ a:hover { text-decoration: underline; }
 /* ── Sidebar: Version Filter ─────────────────────────────── */
 .ver-filter {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 4px;
   padding: 10px 14px;
   border-bottom: 1px solid var(--border);
@@ -323,6 +323,31 @@ a:hover { text-decoration: underline; }
 .ver-v1 { color: #8b949e; border-color: #484f58; }
 .ver-v2 { color: #adbac7; border-color: #6e7681; }
 .ver-v3 { color: #e6edf3; border-color: #adbac7; }
+.ver-v4 { color: #ffffff; border-color: #e6edf3; }
+
+/* v4 篩選專用：「新增」標籤、最高優先星號 */
+.new-tag {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1.5;
+  flex-shrink: 0;
+  color: #58a6ff;
+  background: rgba(88, 166, 255, 0.12);
+  border: 1px solid rgba(88, 166, 255, 0.45);
+}
+.prio-star { font-size: 0.72rem; line-height: 1; flex-shrink: 0; }
+.prio-tag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 99px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #f7b955;
+  background: rgba(247, 185, 85, 0.12);
+}
 
 .list-empty {
   padding: 24px 16px;

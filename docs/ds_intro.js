@@ -335,4 +335,17 @@ const PROBLEM_DS = {
   '0310': 'graph',
   '0416': null,
   '0062': null,
+  // v4 新增
+  '0209': null,
+  '0049': 'hash_map',
+  '0560': 'hash_map',
+  '0424': 'hash_map',
+  '0048': null,
+  '0739': 'stack',
+  '0347': 'hash_map',
+  '0215': null,
+  '0997': 'graph',
+  '0198': null,
+  '0136': null,
+  '0191': null,
 };

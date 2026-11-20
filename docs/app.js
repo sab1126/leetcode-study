@@ -5,25 +5,46 @@ const state = {
   problemId: null,
   mode: 'problem',   // 'problem' | 'notes'
   done: new Set(JSON.parse(localStorage.getItem('lc_done') || '[]')),
-  version: localStorage.getItem('lc_version_filter') || 'all',  // 'all' | 'v1' | 'v2' | 'v3'
+  version: localStorage.getItem('lc_version_filter') || 'all',  // 'all' | 'v1' | 'v2' | 'v3' | 'v4'
 };
 
-const VERSIONS = ['v1', 'v2', 'v3'];
+const VERSIONS = ['v1', 'v2', 'v3', 'v4'];
 if (!['all', ...VERSIONS].includes(state.version)) state.version = 'all';
 
 // ─── Helpers ──────────────────────────────────────────────
-// 依目前的版本篩選，列表、進度、地圖都只算看得到的題目
+// v1～v3：該版本「加入」的題目，彼此不重疊
+// v4：v4 題目清單的 62 題（含 50 題原有題目 + 12 題 v4 新增）
+// 全部：只含 v1～v3 的 66 題，不顯示 v4 新增的 12 題
+const V4_SET = new Set(V4_LIST);
+function inVersion(p, v) {
+  if (v === 'all') return p.version !== 'v4';
+  if (v === 'v4') return V4_SET.has(p.id);
+  return p.version === v;
+}
 function visibleProblems() {
-  return state.version === 'all' ? PROBLEMS : PROBLEMS.filter(p => p.version === state.version);
+  return PROBLEMS.filter(p => inVersion(p, state.version));
+}
+function isPriority(p) {
+  return state.version === 'v4' && V4_PRIORITY.has(p.id);
 }
 function byCategory(phaseId, category) {
-  return visibleProblems().filter(p => p.phase === phaseId && p.category === category);
+  const list = visibleProblems().filter(p => p.phase === phaseId && p.category === category);
+  // v4：最高優先的題目排在分類前面（sort 是穩定排序，其餘維持原順序）
+  if (state.version === 'v4') list.sort((a, b) => isPriority(b) - isPriority(a));
+  return list;
 }
 function byPhase(phaseId) {
   return visibleProblems().filter(p => p.phase === phaseId);
 }
 function versionBadge(v) {
+  // v4 篩選下，v4 新增的題目改標「新增」
+  if (v === 'v4' && state.version === 'v4') {
+    return `<span class="new-tag" title="v4 題目清單新增">新增</span>`;
+  }
   return `<span class="ver-tag ver-${v}" title="題目清單 ${v} 加入">${v}</span>`;
+}
+function priorityStar(p) {
+  return isPriority(p) ? `<span class="prio-star" title="最高優先">⭐</span>` : '';
 }
 function diffColor(d) {
   return d === 'Easy' ? '#3fb950' : d === 'Medium' ? '#d29922' : '#f85149';
@@ -106,7 +127,7 @@ function renderMapPath() {
 // ─── Sidebar ──────────────────────────────────────────────
 function renderVersionFilter() {
   const btn = (v, label) => {
-    const pool = v === 'all' ? PROBLEMS : PROBLEMS.filter(p => p.version === v);
+    const pool = PROBLEMS.filter(p => inVersion(p, v));
     const done = pool.filter(p => state.done.has(p.id)).length;
     return `
       <button class="ver-btn ${state.version === v ? 'active' : ''}" onclick="selectVersion('${v}')">
@@ -185,6 +206,7 @@ function renderProblemList() {
             ${done ? '✓' : ''}
           </span>
           <span class="problem-num">${p.id}</span>
+          ${priorityStar(p)}
           <span class="problem-name">${p.title}</span>
         </div>
         <div class="problem-card-meta">
@@ -268,6 +290,7 @@ function renderDetail() {
             <span class="detail-zh">${p.titleZh}</span>
           </div>
           <div class="detail-meta">
+            ${isPriority(p) ? `<span class="prio-tag">⭐ 最高優先</span>` : ''}
             ${diffBadge(p.difficulty)}
             ${versionBadge(p.version)}
             <span class="pattern-tag">${p.pattern}</span>
@@ -377,7 +400,7 @@ function selectVersion(v) {
   localStorage.setItem('lc_version_filter', v);
   // 目前這題不在篩選範圍內 → 取消選取，桌機版自動選這個分類的第一題
   const current = PROBLEMS.find(x => x.id === state.problemId);
-  if (current && v !== 'all' && current.version !== v) state.problemId = null;
+  if (current && !inVersion(current, v)) state.problemId = null;
   renderAll();
   if (!isMobile() && state.mode === 'problem' && !state.problemId) {
     const first = byCategory(state.phase, state.category)[0];

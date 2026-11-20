@@ -1987,4 +1987,327 @@ def accountsMerge(accounts):
             row[c] += row[c - 1]  # 上面（舊 row[c]）+ 左邊
     return row[n - 1]`,
   },
+  // ── v4 新增：12 題（v4 題目清單，非 Grind 75 題目；只在 v4 篩選下出現）──
+  {
+    id: '0209', num: 209, version: 'v4',
+    title: 'Minimum Size Subarray Sum', titleZh: '長度最小的子陣列',
+    difficulty: 'Medium', phase: 1, category: 'Arrays', pattern: 'Sliding Window（可變長度，找最短）',
+    url: 'https://leetcode.com/problems/minimum-size-subarray-sum/',
+    desc: '給一個正整數陣列 nums 和目標值 target，找出「總和 ≥ target」的最短連續子陣列長度；找不到就回傳 0。',
+    example: 'target = 7，nums = [2,3,1,2,4,3] → 2（[4,3]）\ntarget = 11，nums = [1,1,1,1,1,1,1,1] → 0',
+    analogy: '像用一條伸縮繩圈住數字：右端一直往右拉，圈到的總和夠了，就試著把左端往右收，看最短可以收到多短。',
+    steps: [
+      'left = 0、window_sum = 0、best = 無限大',
+      'right 往右走，把 nums[right] 加進 window_sum',
+      '只要 window_sum ≥ target：先更新 best = min(best, 視窗長度)，再把 nums[left] 移出、left 右移',
+      '全部走完，best 還是無限大就回傳 0，否則回傳 best',
+    ],
+    timeComplexity: 'O(n)', spaceComplexity: 'O(1)',
+    code: `def minSubArrayLen(target, nums):
+    left = 0
+    window_sum = 0
+    best = float('inf')
+    for right in range(len(nums)):
+        window_sum += nums[right]
+        while window_sum >= target:          # 夠了 → 試著縮短
+            best = min(best, right - left + 1)
+            window_sum -= nums[left]
+            left += 1
+    return 0 if best == float('inf') else best`,
+  },
+  {
+    id: '0049', num: 49, version: 'v4',
+    title: 'Group Anagrams', titleZh: '字母異位詞分組',
+    difficulty: 'Medium', phase: 2, category: 'Hash Table', pattern: 'Hash Map 分組（排序後的字串當 key）',
+    url: 'https://leetcode.com/problems/group-anagrams/',
+    desc: '給一串字串，把「字母異位詞」（用一樣的字母、只是順序不同）分在同一組，回傳所有分組，順序不限。',
+    example: '輸入：["eat","tea","tan","ate","nat","bat"]\n輸出：[["eat","tea","ate"],["tan","nat"],["bat"]]',
+    analogy: '像分信件：把每個字的字母排好當作「郵遞區號」（"eat" → "aet"），區號一樣的信就丟進同一個信箱。',
+    steps: [
+      '建立 groups = {}，key 是排序後的字串，value 是這一組的原字串清單',
+      '對每個字串 s，把字母排序得到 key',
+      '把 s 加進 groups[key]（沒有這個 key 就先建空清單）',
+      '最後回傳 groups 的所有 value',
+    ],
+    timeComplexity: 'O(n × k log k)', spaceComplexity: 'O(n × k)',
+    code: `def groupAnagrams(strs):
+    groups = {}  # {排序後的字串: [原字串...]}
+    for s in strs:
+        key = ''.join(sorted(s))   # "eat" → "aet"
+        if key not in groups:
+            groups[key] = []
+        groups[key].append(s)
+    return list(groups.values())`,
+  },
+  {
+    id: '0560', num: 560, version: 'v4',
+    title: 'Subarray Sum Equals K', titleZh: '和為 K 的子陣列',
+    difficulty: 'Medium', phase: 2, category: 'Hash Table', pattern: 'Prefix Sum + Hash Map',
+    url: 'https://leetcode.com/problems/subarray-sum-equals-k/',
+    desc: '給整數陣列 nums（可能有負數）和整數 k，回傳「總和剛好等於 k」的連續子陣列有幾個。',
+    example: 'nums = [1,1,1]，k = 2 → 2\nnums = [1,2,3]，k = 3 → 2（[1,2] 和 [3]）',
+    analogy: '像看存摺：某段期間的淨存入 = 期末餘額 − 期初餘額。想找「淨存入剛好 k」的期間，就是問：以前有沒有哪一天的餘額剛好是「現在餘額 − k」？用記事本記下每種餘額出現過幾次。',
+    steps: [
+      '因為有負數，視窗變大不一定總和變大，不能用滑動視窗',
+      'prefix = 目前為止的總和；count = {0: 1}（還沒開始時總和是 0）',
+      '每看一個數字：prefix += num',
+      '答案加上 count[prefix − k]（之前有幾個起點能湊出 k）',
+      '再把 prefix 記進 count',
+    ],
+    timeComplexity: 'O(n)', spaceComplexity: 'O(n)',
+    code: `def subarraySum(nums, k):
+    count = {0: 1}  # {前綴和: 出現次數}
+    prefix = 0
+    result = 0
+    for num in nums:
+        prefix += num
+        result += count.get(prefix - k, 0)   # 有幾個起點能湊出 k
+        count[prefix] = count.get(prefix, 0) + 1
+    return result`,
+  },
+  {
+    id: '0424', num: 424, version: 'v4',
+    title: 'Longest Repeating Character Replacement', titleZh: '替換後的最長重複字元',
+    difficulty: 'Medium', phase: 2, category: 'Strings', pattern: 'Sliding Window + 計數（最多次的字母）',
+    url: 'https://leetcode.com/problems/longest-repeating-character-replacement/',
+    desc: '給一個只有大寫字母的字串 s 和整數 k，最多可以把 k 個字元改成任意大寫字母。回傳改完後「全部是同一個字母」的最長子字串長度。',
+    example: 's = "ABAB"，k = 2 → 4（把兩個 A 改成 B）\ns = "AABABBA"，k = 1 → 4（"AABA" 改 1 個 → "AAAA"）',
+    analogy: '在一個視窗裡，留下出現最多的那個字母，其他的都要改掉。要改的數量 = 視窗長度 − 最多字母的次數，只要不超過 k，這個視窗就合格。',
+    steps: [
+      'count 記錄視窗內每個字母出現幾次，max_freq 記錄視窗內最多的次數',
+      'right 往右走，更新 count 和 max_freq',
+      '如果 視窗長度 − max_freq > k，要改的太多 → 把 s[left] 移出、left 右移一格',
+      '每一步更新最長長度 best',
+      'max_freq 不必往回修正：只有它變大時，答案才可能變大',
+    ],
+    timeComplexity: 'O(n)', spaceComplexity: 'O(1)（最多 26 個字母）',
+    code: `def characterReplacement(s, k):
+    count = {}
+    left = 0
+    max_freq = 0   # 視窗內「出現最多的字母」的次數
+    best = 0
+    for right in range(len(s)):
+        count[s[right]] = count.get(s[right], 0) + 1
+        max_freq = max(max_freq, count[s[right]])
+        # 要改的字元數 = 視窗長度 - max_freq
+        if (right - left + 1) - max_freq > k:
+            count[s[left]] -= 1
+            left += 1
+        best = max(best, right - left + 1)
+    return best`,
+  },
+  {
+    id: '0048', num: 48, version: 'v4',
+    title: 'Rotate Image', titleZh: '旋轉圖像',
+    difficulty: 'Medium', phase: 3, category: 'Matrix', pattern: 'Matrix 轉置 + 左右翻轉（原地）',
+    url: 'https://leetcode.com/problems/rotate-image/',
+    desc: '給一個 n × n 矩陣，把它順時針旋轉 90 度。必須原地修改，不能另外開一個新矩陣。',
+    example: '輸入：[[1,2,3],[4,5,6],[7,8,9]]\n輸出：[[7,4,1],[8,5,2],[9,6,3]]',
+    analogy: '把正方形照片轉 90 度，可以拆成兩個簡單動作：先沿著左上到右下的對角線翻過去（轉置），再左右鏡像翻轉。',
+    steps: [
+      '轉置：對每個 i < j，交換 matrix[i][j] 和 matrix[j][i]',
+      '左右翻轉：把每一列 reverse',
+      '兩步都是原地交換，不需要額外的矩陣',
+    ],
+    timeComplexity: 'O(n²)', spaceComplexity: 'O(1)',
+    code: `def rotate(matrix):
+    n = len(matrix)
+    # 1. 轉置：沿對角線交換
+    for i in range(n):
+        for j in range(i + 1, n):
+            matrix[i][j], matrix[j][i] = matrix[j][i], matrix[i][j]
+    # 2. 每一列左右翻轉
+    for row in matrix:
+        row.reverse()`,
+  },
+  {
+    id: '0739', num: 739, version: 'v4',
+    title: 'Daily Temperatures', titleZh: '每日溫度',
+    difficulty: 'Medium', phase: 3, category: 'Stack', pattern: 'Monotonic Stack（單調遞減堆疊）',
+    url: 'https://leetcode.com/problems/daily-temperatures/',
+    desc: '給每天的溫度 temperatures，對每一天回答：要再等幾天才會遇到更暖的一天？之後都沒有更暖的就填 0。',
+    example: '輸入：[73,74,75,71,69,72,76,73]\n輸出：[1,1,4,2,1,1,0,0]',
+    analogy: '像排隊等「比自己暖的一天」：還在等的日子站在堆疊裡。新的一天來了，就把堆疊頂端比它冷的日子一個個請出來，告訴它們「等到了，等了幾天」。',
+    steps: [
+      'answer 先全部填 0；stack 存「還在等更暖天氣」的日子 index',
+      '看到第 i 天：只要今天比 stack 頂端那天暖，就彈出那天 j，answer[j] = i − j',
+      '把第 i 天放進 stack',
+      'stack 裡的溫度由底到頂一定是遞減的，所以叫單調堆疊',
+    ],
+    timeComplexity: 'O(n)', spaceComplexity: 'O(n)',
+    code: `def dailyTemperatures(temperatures):
+    n = len(temperatures)
+    answer = [0] * n
+    stack = []  # 存 index，對應的溫度由底到頂遞減
+    for i, temp in enumerate(temperatures):
+        while stack and temp > temperatures[stack[-1]]:
+            j = stack.pop()
+            answer[j] = i - j      # 第 j 天等了 i - j 天
+        stack.append(i)
+    return answer`,
+  },
+  {
+    id: '0347', num: 347, version: 'v4',
+    title: 'Top K Frequent Elements', titleZh: '前 K 個高頻元素',
+    difficulty: 'Medium', phase: 6, category: 'Heap', pattern: 'Hash Map 計數 + Heap（Top-K）',
+    url: 'https://leetcode.com/problems/top-k-frequent-elements/',
+    desc: '給整數陣列 nums 和整數 k，回傳出現次數最多的前 k 個數字，順序不限。',
+    example: 'nums = [1,1,1,2,2,3]，k = 2 → [1, 2]\nnums = [1]，k = 1 → [1]',
+    analogy: '像選人氣王：先數每個人得幾票，再準備一個只坐得下 k 人的頒獎台（最小堆）。台上坐滿後，新來的人票數比台上最低的高，就把最低的擠下去。',
+    steps: [
+      '用 Hash Map 數每個數字出現幾次',
+      '建一個最小堆，存 (次數, 數字)',
+      '每放進一個，如果堆的大小超過 k，就彈出次數最少的',
+      '最後堆裡剩下的就是前 k 名',
+    ],
+    timeComplexity: 'O(n log k)', spaceComplexity: 'O(n)',
+    code: `import heapq
+
+def topKFrequent(nums, k):
+    count = {}
+    for num in nums:
+        count[num] = count.get(num, 0) + 1
+
+    heap = []  # 最小堆：(次數, 數字)，最多留 k 個
+    for num, freq in count.items():
+        heapq.heappush(heap, (freq, num))
+        if len(heap) > k:
+            heapq.heappop(heap)   # 踢掉次數最少的
+    return [num for freq, num in heap]`,
+  },
+  {
+    id: '0215', num: 215, version: 'v4',
+    title: 'Kth Largest Element in an Array', titleZh: '陣列中的第 K 大元素',
+    difficulty: 'Medium', phase: 6, category: 'Heap', pattern: 'Heap（最小堆維護前 k 大）',
+    url: 'https://leetcode.com/problems/kth-largest-element-in-an-array/',
+    desc: '給整數陣列 nums 和整數 k，回傳陣列中第 k 大的元素。是排序後的第 k 大，不是第 k 個不同的數字。',
+    example: 'nums = [3,2,1,5,6,4]，k = 2 → 5\nnums = [3,2,3,1,2,4,5,5,6]，k = 4 → 4',
+    analogy: '只取前 k 名進決賽：準備一個只坐得下 k 人的區域（最小堆），坐滿後有人比裡面最弱的強，就換掉最弱的。全部比完，區域裡最弱的那位就是第 k 名。',
+    steps: [
+      '建立空的最小堆',
+      '每個數字放進堆',
+      '堆的大小超過 k → 彈出最小的',
+      '全部看完，堆頂（最小值）就是第 k 大',
+    ],
+    timeComplexity: 'O(n log k)', spaceComplexity: 'O(k)',
+    code: `import heapq
+
+def findKthLargest(nums, k):
+    heap = []  # 最小堆，只留最大的 k 個
+    for num in nums:
+        heapq.heappush(heap, num)
+        if len(heap) > k:
+            heapq.heappop(heap)   # 踢掉最小的
+    return heap[0]                # 前 k 大裡最小的 = 第 k 大`,
+  },
+  {
+    id: '0997', num: 997, version: 'v4',
+    title: 'Find the Town Judge', titleZh: '找到小鎮的法官',
+    difficulty: 'Easy', phase: 6, category: 'Graphs', pattern: 'Graph 入度／出度計數',
+    url: 'https://leetcode.com/problems/find-the-town-judge/',
+    desc: '小鎮有 n 個人（編號 1 到 n），trust[i] = [a, b] 表示 a 信任 b。法官不信任任何人，而且其他 n − 1 人都信任他。找出法官的編號，沒有就回傳 -1。',
+    example: 'n = 3，trust = [[1,3],[2,3]] → 3\nn = 3，trust = [[1,3],[2,3],[3,1]] → -1（3 信任了 1，不是法官）',
+    analogy: '把每個人當成圖上的點，「a 信任 b」是一條 a → b 的箭頭。法官就是：別人的箭頭全部指向他，而他自己一條箭頭都沒射出去。',
+    steps: [
+      'score[i] = 被信任的次數 − 信任別人的次數',
+      '每條 [a, b]：score[a] −= 1、score[b] += 1',
+      '只有「被 n − 1 人信任、又不信任任何人」的人，score 才會剛好等於 n − 1',
+      '找到就回傳編號，找不到回傳 -1',
+    ],
+    timeComplexity: 'O(n + t)', spaceComplexity: 'O(n)',
+    code: `def findJudge(n, trust):
+    score = [0] * (n + 1)  # 只用 index 1..n
+    for a, b in trust:
+        score[a] -= 1      # a 信任別人 → 一定不是法官
+        score[b] += 1      # b 被信任
+    for person in range(1, n + 1):
+        if score[person] == n - 1:
+            return person
+    return -1`,
+  },
+  {
+    id: '0198', num: 198, version: 'v4',
+    title: 'House Robber', titleZh: '打家劫舍',
+    difficulty: 'Medium', phase: 7, category: 'Dynamic Programming', pattern: 'DP（線性，每步選擇偷或不偷）',
+    url: 'https://leetcode.com/problems/house-robber/',
+    desc: '一排房子，每間有 nums[i] 元。不能偷相鄰的兩間（會觸發警報），求最多能偷多少錢。',
+    example: '[1,2,3,1] → 4（偷第 1、3 間：1 + 3）\n[2,7,9,3,1] → 12（2 + 9 + 1）',
+    analogy: '每走到一間房子只有兩個選擇：偷這間，那前一間就不能偷，要加上「到前前一間為止」的最佳；或不偷這間，沿用「到前一間為止」的最佳。兩者取大。',
+    steps: [
+      'dp[i] = 看到第 i 間為止最多能偷多少',
+      'dp[i] = max(dp[i−1], dp[i−2] + nums[i])',
+      '只需要記住前兩個值 prev2、prev1，不用整個陣列',
+      '最後的 prev1 就是答案',
+    ],
+    timeComplexity: 'O(n)', spaceComplexity: 'O(1)',
+    code: `def rob(nums):
+    prev2 = 0   # 到前前一間為止的最佳
+    prev1 = 0   # 到前一間為止的最佳
+    for money in nums:
+        current = max(prev1, prev2 + money)  # 不偷 vs 偷
+        prev2 = prev1
+        prev1 = current
+    return prev1`,
+  },
+  {
+    id: '0136', num: 136, version: 'v4',
+    title: 'Single Number', titleZh: '只出現一次的數字',
+    difficulty: 'Easy', phase: 8, category: 'Bit Manipulation', pattern: 'XOR（相同抵銷）',
+    url: 'https://leetcode.com/problems/single-number/',
+    desc: '非空整數陣列中，除了某一個數字只出現一次，其他數字都剛好出現兩次。找出只出現一次的數字，要求 O(n) 時間、O(1) 額外空間。',
+    example: '[2,2,1] → 1\n[4,1,2,1,2] → 4',
+    analogy: 'XOR 像按電燈開關：同一個開關按兩次就回到原狀。所有數字都 XOR 一遍，成對的數字互相抵銷成 0，只剩下落單的那一個。',
+    steps: [
+      'XOR 規則：a ^ a = 0、a ^ 0 = a，而且順序可以任意交換',
+      'result 從 0 開始',
+      '把每個數字 XOR 進 result',
+      '成對的全部抵銷，最後的 result 就是答案',
+    ],
+    timeComplexity: 'O(n)', spaceComplexity: 'O(1)',
+    code: `def singleNumber(nums):
+    result = 0
+    for num in nums:
+        result ^= num   # 相同的數字 XOR 兩次會抵銷成 0
+    return result`,
+  },
+  {
+    id: '0191', num: 191, version: 'v4',
+    title: 'Number of 1 Bits', titleZh: '位元 1 的個數',
+    difficulty: 'Easy', phase: 8, category: 'Bit Manipulation', pattern: 'n & (n − 1) 消掉最右邊的 1',
+    url: 'https://leetcode.com/problems/number-of-1-bits/',
+    desc: '給一個正整數 n，回傳它的二進位表示中有幾個 1（也叫 Hamming weight）。',
+    example: 'n = 11（二進位 1011）→ 3\nn = 128（二進位 10000000）→ 1',
+    analogy: 'n & (n − 1) 像每次撕掉最右邊的一張貼紙：n − 1 會把最右邊的 1 變成 0、它右邊的 0 都變成 1，兩者 AND 起來，剛好只消掉那一個 1。能撕幾次，就有幾個 1。',
+    steps: [
+      'count = 0',
+      '只要 n 不是 0：n = n & (n − 1)，count += 1',
+      '每做一次就消掉一個 1',
+      'n 變成 0 時，count 就是答案',
+    ],
+    timeComplexity: 'O(1 的個數)，最多 32 次', spaceComplexity: 'O(1)',
+    code: `def hammingWeight(n):
+    count = 0
+    while n:
+        n &= n - 1   # 消掉最右邊的 1
+        count += 1
+    return count`,
+  },
 ];
+
+// ── v4 題目清單：62 題（依清單原本順序）──────────────────────
+// 「全部」與 v1～v3 篩選不含 version: 'v4' 的 12 題；只有 v4 篩選會顯示這份清單
+const V4_LIST = [
+  '0001','0217','0121','0238','0053','0242','0049','0347','0560','0169','0383',
+  '0125','0003','0438','0209','0424','0011','0015','0056','0057','0075','0054',
+  '0020','0155','0150','0232','0739','0704','0033','0278','0981','0733','0200',
+  '0542','0994','0207','0133','0079','0048','0997','0070','0062','0322','0139',
+  '0198','0104','0102','0226','0098','0230','0206','0141','0021','0146','0078',
+  '0046','0039','0973','0215','0067','0136','0191',
+];
+
+// v4 清單中標記「⭐ 最高優先」的 32 題（只在 v4 篩選下顯示星號）
+const V4_PRIORITY = new Set([
+  '0001','0217','0121','0238','0053','0242','0049','0347','0125','0003','0438',
+  '0209','0424','0056','0020','0155','0704','0033','0733','0200','0542','0994',
+  '0207','0070','0062','0322','0104','0102','0206','0141','0078','0067',
+]);
